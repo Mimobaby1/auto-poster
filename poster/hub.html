@@ -45,6 +45,7 @@ body.zieht .drop,.drop.ueber{border-color:var(--accent);color:var(--fg);backgrou
 .vorschau .leer{color:#777;align-self:center;font-size:14px;padding:20px;text-align:center}
 .auswahl{margin-top:10px;font-size:14px;color:var(--muted)}
 .auswahl b{color:var(--fg)}
+.weg{margin-left:10px;border:1px solid var(--line);background:var(--panel2);color:var(--err);border-radius:999px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer}
 textarea{width:100%;min-height:110px;resize:vertical;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit}
 .hooks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .chip{border:1px solid var(--line);background:var(--panel2);color:var(--fg);padding:5px 10px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit}
@@ -252,11 +253,26 @@ songSetzen(true);
 function waehlen(quelle, text, hooks) {
   zustand.quelle = quelle;
   zustand.hooks = hooks || [];
-  $("#auswahl").innerHTML = text;
+  const eigen = quelle.startsWith("upload:");
+  $("#auswahl").innerHTML = `${text}<button class="weg" id="weg">${eigen ? "✕ Video löschen" : "✕ Auswahl aufheben"}</button>`;
+  $("#weg").onclick = () => entfernen(eigen);
   $("#hooks").innerHTML = zustand.hooks.map(h => `<button class="chip" title="in die Caption übernehmen">${esc(h)}</button>`).join("");
   document.querySelectorAll("#hooks .chip").forEach((b, i) => b.onclick = () => { $("#text").value = zustand.hooks[i]; aktualisieren(true); });
   zeigen();
   aktualisieren();
+}
+async function entfernen(eigen) {
+  if (eigen) {
+    const d = await post("/api/entfernen", JSON.stringify({quelle: zustand.quelle}), {"Content-Type": "application/json"});
+    if (d.fehler) return melden(d.fehler, "fehler");
+    melden("Video gelöscht. Zieh einfach das richtige rein.", "");
+  }
+  zustand.quelle = ""; zustand.hooks = [];
+  $("#auswahl").textContent = "Noch kein Video ausgewählt."; $("#hooks").innerHTML = "";
+  $("#vorschau").innerHTML = `<div class="leer">Hier erscheint dein Video</div>`;
+  $("#datei").value = "";
+  if (zustand.tab !== "eigen") liste();
+  zeichnen();
 }
 function zeigen() {
   const song = zustand.quelle.startsWith("promo:") ? (zustand.mitSong ? 1 : 0) : 1;

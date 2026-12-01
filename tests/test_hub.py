@@ -181,3 +181,18 @@ def test_upload_ohne_endung_aber_videotyp(server):
     assert status == 200 and json.loads(body)["quelle"].endswith("IMG_1234.mov")
     status, _, _ = _req(port, "POST", "/api/upload", b"V", {"X-Hub": "1", "X-Dateiname": "bild.jpg", "X-Typ": "image/jpeg"})
     assert status == 400
+
+
+def test_eigenes_video_loeschen(server):
+    port, h, _ = server
+    _, body, _ = _req(port, "POST", "/api/upload", b"V", {"X-Hub": "1", "X-Dateiname": "falsch.mp4"})
+    quelle = json.loads(body)["quelle"]
+    pfad = h.quelle_aufloesen(quelle)
+    assert pfad.exists()
+    _, body, _ = _req(port, "POST", "/api/entfernen", json.dumps({"quelle": quelle}), {"X-Hub": "1"})
+    assert json.loads(body) == {"ok": True} and not pfad.exists()
+    # Promos aus dem Kmas-Ordner werden nie gelöscht
+    status, _, _ = _req(port, "POST", "/api/entfernen", json.dumps({"quelle": "promo:vor_01"}), {"X-Hub": "1"})
+    assert status == 400 and h.quelle_aufloesen("promo:vor_01").exists()
+    status, _, _ = _req(port, "POST", "/api/entfernen", json.dumps({"quelle": "upload:../../config.json"}), {"X-Hub": "1"})
+    assert status == 400

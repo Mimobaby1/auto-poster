@@ -365,6 +365,15 @@ class Hub:
                     except PosterFehler as exc:
                         return self._fehler(str(exc))
                     return self._json({"geplant": {"id": e["id"], "zeit": e["zeit"]}})
+                if url.path == "/api/entfernen":
+                    try:
+                        quelle = json.loads(self.rfile.read(laenge) or b"{}").get("quelle", "")
+                        if not quelle.startswith("upload:"):
+                            raise PosterFehler("Nur eigene Videos können gelöscht werden.")
+                        hub.quelle_aufloesen(quelle).unlink()
+                    except (ValueError, PosterFehler) as exc:
+                        return self._fehler(str(exc))
+                    return self._json({"ok": True})
                 if url.path == "/api/abbrechen":
                     try:
                         hub.ablage.abbrechen(json.loads(self.rfile.read(laenge) or b"{}").get("id", ""))
