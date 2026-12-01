@@ -1,7 +1,10 @@
 {
   "t01_insta_test_1": {
     "container_id": "18102306044552173",
-    "geaendert": "2026-12-01T18:34:51+00:00",
-    "status": "veroeffentlichen"
+    "fehler": null,
+    "geaendert": "2026-12-01T18:35:02+00:00",
+    "gepostet_um": "2026-12-01T19:35:02+01:00",
+    "media_id": "18133597582867004",
+    "status": "gepostet"
   }
 }
