@@ -72,6 +72,12 @@ dialog p{color:var(--muted);margin:0 0 18px}
 .knoepfe button{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;cursor:pointer}
 .knoepfe .ja{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600}
 input[type=file]{display:none}
+.wann{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wann input{padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;color-scheme:light dark}
+.hinweis{display:block;color:var(--muted);margin-top:8px;font-size:13px}
+.st{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--panel2);white-space:nowrap}
+.st.gepostet{color:var(--ok)} .st.fehler{color:var(--err)} .st.wird_gepostet{color:var(--warn)}
+.verlauf li .rechts{text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
 </style>
 </head>
 <body>
@@ -128,8 +134,23 @@ input[type=file]{display:none}
     <div class="zeile"><span>So sieht die Caption aus</span><span id="zeichen"></span></div>
     <pre class="final" id="final"></pre>
 
+    <div class="zeile"><span>Wann?</span></div>
+    <div class="wann">
+      <button class="chip tag" id="wannJetzt">Jetzt</button>
+      <button class="chip" id="wannPlan">Datum &amp; Uhrzeit</button>
+      <span id="planFelder" hidden>
+        <input type="date" id="planDatum"> <input type="time" id="planZeit" step="300">
+      </span>
+    </div>
+    <small class="hinweis" id="planHinweis" hidden>Läuft über GitHub, dein Mac kann dann aus sein. Das Reel kommt etwa 5–15 Minuten nach der Uhrzeit.</small>
+
     <button class="posten" id="posten" disabled>Als echtes Reel posten</button>
     <div class="status" id="status"></div>
+  </section>
+
+  <section class="card verlauf">
+    <h2>Geplant</h2>
+    <ul id="geplant"><li><small>Nichts geplant.</small></li></ul>
   </section>
 
   <section class="card verlauf">
@@ -248,12 +269,40 @@ function zeichnen() {
   const fin = (text + (text ? "\n\n" : "") + zustand.tags.join(" ")).trim();
   $("#final").textContent = fin;
   $("#zeichen").textContent = `${fin.length} / 2200`;
-  $("#posten").disabled = !zustand.quelle || !text;
+  const planOk = !zustand.planen || ($("#planDatum").value && $("#planZeit").value);
+  $("#posten").disabled = !zustand.quelle || !text || !planOk;
+  $("#posten").textContent = zustand.planen ? "Reel planen" : "Als echtes Reel posten";
+}
+
+// ---------- Wann ----------
+zustand.planen = false;
+function wann(planen) {
+  zustand.planen = planen;
+  $("#wannJetzt").classList.toggle("tag", !planen); $("#wannPlan").classList.toggle("tag", planen);
+  $("#planFelder").hidden = !planen; $("#planHinweis").hidden = !planen;
+  if (planen && !$("#planDatum").value) {
+    const d = new Date(Date.now() + 60 * 60 * 1000);
+    const z = n => String(n).padStart(2, "0");
+    $("#planDatum").value = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
+    $("#planZeit").value = `${z(d.getHours())}:00`;
+  }
+  zeichnen();
+}
+$("#wannJetzt").onclick = () => wann(false);
+$("#wannPlan").onclick = () => wann(true);
+$("#planDatum").oninput = zeichnen; $("#planZeit").oninput = zeichnen;
+function planText() {
+  const [j, m, t] = $("#planDatum").value.split("-");
+  return `${t}.${m}.${j} um ${$("#planZeit").value} Uhr`;
 }
 
 // ---------- Posten ----------
 $("#posten").onclick = () => {
-  $("#frageText").textContent = "Das Video geht als echtes Reel raus und ist sofort für alle sichtbar.";
+  $("#frage h3").textContent = zustand.planen ? "Reel planen?" : "Jetzt posten?";
+  $("#ja").textContent = zustand.planen ? "Planen" : "Posten";
+  $("#frageText").textContent = zustand.planen
+    ? `Das Video geht am ${planText()} als echtes Reel raus (etwa 5–15 Minuten später), auch wenn dein Mac aus ist.`
+    : "Das Video geht als echtes Reel raus und ist sofort für alle sichtbar.";
   $("#frage").showModal();
 };
 $("#nein").onclick = () => $("#frage").close();
@@ -261,25 +310,56 @@ $("#ja").onclick = async () => { $("#frage").close(); await posten(false); };
 
 async function posten(trotzdem) {
   $("#posten").disabled = true;
-  melden("Wird vorbereitet …");
-  const d = await post("/api/posten", JSON.stringify({quelle: zustand.quelle, mit_song: zustand.mitSong,
-    text: $("#text").value, tags: zustand.tags, trotzdem}), {"Content-Type": "application/json"});
+  const planen = zustand.planen;
+  melden(planen ? "Wird verschlüsselt und zu GitHub hochgeladen …" : "Wird vorbereitet …");
+  const d = await post(planen ? "/api/planen" : "/api/posten", JSON.stringify({quelle: zustand.quelle, mit_song: zustand.mitSong,
+    text: $("#text").value, tags: zustand.tags, trotzdem,
+    zeit: planen ? `${$("#planDatum").value}T${$("#planZeit").value}` : ""}), {"Content-Type": "application/json"});
   if (d.doppelt) {
-    if (confirm(`Dieses Video wurde schon am ${d.doppelt.zeit.replace("T", " um ").slice(0, 19)} gepostet. Trotzdem nochmal posten?`)) return posten(true);
+    const wo = d.doppelt.art === "geplant" ? "ist schon geplant für" : "wurde schon gepostet am";
+    if (confirm(`Dieses Video ${wo} ${d.doppelt.zeit.replace("T", " um ").slice(0, 19)}. Trotzdem?`)) return posten(true);
     melden("Abgebrochen.", ""); return zeichnen();
   }
   if (d.fehler) { melden(d.fehler, "fehler"); return zeichnen(); }
+  if (d.geplant) {
+    melden(`Geplant für ${planText()} ✓`, "ok");
+    zuruecksetzen(); return geplant();
+  }
   verfolgen(d.auftrag);
+}
+function zuruecksetzen() {
+  $("#text").value = ""; zustand.promos = []; zustand.quelle = ""; aktualisieren(true);
+  $("#auswahl").textContent = "Noch kein Video ausgewählt."; $("#hooks").innerHTML = "";
+  $("#vorschau").innerHTML = `<div class="leer">Hier erscheint dein Video</div>`;
+  if (zustand.tab !== "eigen") liste();
+}
+
+// ---------- Geplant ----------
+const STATUS = {geplant: "geplant", wird_gepostet: "wird gepostet", gepostet: "gepostet", fehler: "Fehler"};
+async function geplant() {
+  const d = await fetch("/api/geplant").then(r => r.json());
+  const liste = d.geplant.slice().reverse().slice(0, 30);
+  $("#geplant").innerHTML = liste.length ? liste.map(e => `
+    <li><span>${esc(e.caption.split("\n")[0].slice(0, 70))}${e.fehler ? `<br><small style="color:var(--err)">${esc(e.fehler)}</small>` : ""}</span>
+    <span class="rechts"><small>${e.zeit.slice(8, 10)}.${e.zeit.slice(5, 7)}. ${e.zeit.slice(11, 16)} Uhr</small>
+    <span class="st ${e.status}">${STATUS[e.status] || e.status}</span>
+    ${e.status === "geplant" ? `<button class="link" data-id="${esc(e.id)}">abbrechen</button>` : ""}
+    ${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">ansehen</a>` : ""}</span></li>`).join("")
+    : "<li><small>Nichts geplant.</small></li>";
+  document.querySelectorAll("#geplant .link").forEach(b => b.onclick = async () => {
+    if (!confirm("Diesen geplanten Post abbrechen?")) return;
+    b.textContent = "…";
+    const r = await post("/api/abbrechen", JSON.stringify({id: b.dataset.id}), {"Content-Type": "application/json"});
+    if (r.fehler) alert(r.fehler);
+    geplant();
+  });
 }
 async function verfolgen(id) {
   const s = await fetch("/api/auftrag/" + id).then(r => r.json());
   if (!s.fertig) { melden(s.text); return setTimeout(() => verfolgen(id), 2000); }
   if (s.fehler) { melden(`${s.text}: ${s.fehler}`, "fehler"); return zeichnen(); }
   melden(`${s.text}${s.link ? ` · <a href="${esc(s.link)}" target="_blank" rel="noopener">auf Instagram ansehen</a>` : ""}`, "ok", true);
-  $("#text").value = ""; zustand.promos = []; zustand.quelle = ""; aktualisieren(true);
-  $("#auswahl").textContent = "Noch kein Video ausgewählt."; $("#hooks").innerHTML = "";
-  $("#vorschau").innerHTML = `<div class="leer">Hier erscheint dein Video</div>`;
-  if (zustand.tab !== "eigen") liste();
+  zuruecksetzen();
   verlauf();
 }
 function melden(text, art = "", html = false) {
@@ -297,7 +377,7 @@ async function verlauf() {
 }
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c])); }
 
-aktualisieren(true); verlauf();
+aktualisieren(true); verlauf(); geplant(); setInterval(geplant, 60000);
 </script>
 </body>
 </html>

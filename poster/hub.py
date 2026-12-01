@@ -22,6 +22,7 @@ from typing import Dict, List, Optional
 from urllib.parse import parse_qs, unquote, urlparse
 
 from . import config as konf
+from . import geplant as gp
 from . import instagram as ig
 from .fehler import PosterFehler
 
@@ -148,7 +149,7 @@ class Auftraege:
 # ---------- HTTP ----------
 
 class Hub:
-    def __init__(self, cfg: konf.Config, insta_fabrik=None):
+    def __init__(self, cfg: konf.Config, insta_fabrik=None, git: bool = True):
         self.cfg = cfg
         roh = json.loads(cfg.pfad.read_text(encoding="utf-8")).get("hub", {})
         promos = Path(roh.get("promos", ""))
@@ -161,6 +162,7 @@ class Hub:
         self.uploads = self.daten / "uploads"
         self.verlauf = Verlauf(self.daten / "verlauf.json")
         self.auftraege = Auftraege(insta_fabrik or self._insta, self.verlauf)
+        self.ablage = gp.Ablage(cfg.root, cfg.tz, git=git)
 
     def _insta(self) -> ig.Instagram:
         token = konf.geheimnis("IG_ACCESS_TOKEN", self.cfg.root)
@@ -189,6 +191,17 @@ class Hub:
                 raise PosterFehler("Hochgeladene Datei nicht gefunden – bitte nochmal reinziehen.")
             return pfad
         raise PosterFehler("Unbekannte Quelle.")
+
+    def doppelt(self, fp: str) -> Optional[dict]:
+        """Wurde dieses Video schon gepostet oder ist es schon geplant?"""
+        frueher = self.verlauf.schon_gepostet(fp)
+        if frueher:
+            return {"zeit": frueher["zeit"], "art": "gepostet"}
+        for e in self.ablage.alle():
+            if e.get("fingerabdruck") == fp and e["status"] not in (gp.ABGEBROCHEN, gp.FEHLER):
+                return {"zeit": e.get("gepostet_um") or e["zeit"],
+                        "art": "gepostet" if e["status"] == gp.GEPOSTET else "geplant"}
+        return None
 
     def handler(self):
         hub = self
@@ -241,6 +254,12 @@ class Hub:
                         return self._json({"name": hub._insta().ich().get("username", "")})
                     except Exception as exc:  # noqa: BLE001
                         return self._json({"name": "", "fehler": str(exc)})
+                if url.path == "/api/geplant":
+                    if hub.ablage.git:
+                        gp.git_holen(hub.cfg.root)
+                    liste = [{k: e.get(k, "") for k in ("id", "zeit", "caption", "status", "link", "fehler")}
+                             for e in hub.ablage.alle() if e["status"] != gp.ABGEBROCHEN]
+                    return self._json({"geplant": liste})
                 if url.path == "/api/verlauf":
                     return self._json({"verlauf": list(reversed(hub.verlauf.alle()))[:20]})
                 if url.path.startswith("/api/auftrag/"):
@@ -315,7 +334,7 @@ class Hub:
                         ziel.unlink(missing_ok=True)
                         return self._fehler("Upload abgebrochen.")
                     return self._json({"quelle": f"upload:{ziel.name}", "name": roh_name})
-                if url.path == "/api/posten":
+                if url.path in ("/api/posten", "/api/planen"):
                     try:
                         daten = json.loads(self.rfile.read(laenge) or b"{}")
                         pfad = hub.quelle_aufloesen(daten.get("quelle", ""), bool(daten.get("mit_song", True)))
@@ -325,12 +344,30 @@ class Hub:
                     if len(caption) > 2200:
                         return self._fehler("Caption ist länger als 2200 Zeichen.")
                     fp = fingerabdruck(pfad)
-                    frueher = hub.verlauf.schon_gepostet(fp)
+                    frueher = hub.doppelt(fp)
                     if frueher and not daten.get("trotzdem"):
                         return self._json({"doppelt": frueher})
                     quelle = daten["quelle"] + ("" if daten["quelle"].startswith("upload:") else
                                                 (":mit_song" if daten.get("mit_song", True) else ":ohne_song"))
-                    return self._json({"auftrag": hub.auftraege.starten(pfad, caption, quelle, fp)})
+                    if url.path == "/api/posten":
+                        return self._json({"auftrag": hub.auftraege.starten(pfad, caption, quelle, fp)})
+                    try:
+                        zeit = datetime.fromisoformat(daten.get("zeit", "")).replace(tzinfo=hub.cfg.tz)
+                        schluessel = gp.schluessel_aus_umgebung(hub.cfg.root)
+                        if not schluessel:
+                            raise PosterFehler("Planen ist noch nicht eingerichtet (HUB_SCHLUESSEL fehlt).")
+                        e = hub.ablage.planen(pfad, caption, zeit, quelle, fp, schluessel)
+                    except ValueError:
+                        return self._fehler("Bitte Datum und Uhrzeit auswählen.")
+                    except PosterFehler as exc:
+                        return self._fehler(str(exc))
+                    return self._json({"geplant": {"id": e["id"], "zeit": e["zeit"]}})
+                if url.path == "/api/abbrechen":
+                    try:
+                        hub.ablage.abbrechen(json.loads(self.rfile.read(laenge) or b"{}").get("id", ""))
+                    except (ValueError, PosterFehler) as exc:
+                        return self._fehler(str(exc))
+                    return self._json({"ok": True})
                 return self._fehler("Nicht gefunden", 404)
 
         return Handler

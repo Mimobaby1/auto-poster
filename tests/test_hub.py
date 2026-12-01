@@ -86,7 +86,7 @@ def server(cfg, tmp_path):
                    "hashtags_anzahl": 2}
     cfg.pfad.write_text(json.dumps(data))
     fake = FakeInsta()
-    h = hubmod.Hub(cfg, insta_fabrik=lambda: fake)
+    h = hubmod.Hub(cfg, insta_fabrik=lambda: fake, git=False)
     srv = hubmod.ThreadingHTTPServer(("127.0.0.1", 0), h.handler())
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     yield srv.server_address[1], h, fake
@@ -156,3 +156,20 @@ def test_promo_ohne_song_fehlt(server):
     _, body, _ = _req(port, "POST", "/api/posten",
                       json.dumps({"quelle": "promo:vor_01", "mit_song": False, "text": "x"}), {"X-Hub": "1"})
     assert "fehler" in json.loads(body)
+
+
+def test_planen_ueber_hub(server, monkeypatch):
+    from poster import geplant as gp
+    port, h, fake = server
+    monkeypatch.setenv("HUB_SCHLUESSEL", gp.neuer_schluessel())
+    nutz = {"quelle": "promo:vor_01", "mit_song": True, "text": "bald", "tags": ["#realman"], "zeit": "2099-01-01T18:30"}
+    _, body, _ = _req(port, "POST", "/api/planen", json.dumps(nutz), {"X-Hub": "1"})
+    assert json.loads(body)["geplant"]["zeit"].startswith("2099-01-01T18:30")
+    _, body, _ = _req(port, "GET", "/api/geplant")
+    liste = json.loads(body)["geplant"]
+    assert len(liste) == 1 and liste[0]["caption"] == "bald\n\n#realman" and liste[0]["status"] == "geplant"
+    _, body, _ = _req(port, "POST", "/api/planen", json.dumps(nutz), {"X-Hub": "1"})
+    assert json.loads(body)["doppelt"]["art"] == "geplant"
+    assert fake.captions == []      # nichts sofort gepostet
+    _, body, _ = _req(port, "POST", "/api/abbrechen", json.dumps({"id": liste[0]["id"]}), {"X-Hub": "1"})
+    assert json.loads(body) == {"ok": True}

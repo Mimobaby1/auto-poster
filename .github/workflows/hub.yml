@@ -1,0 +1,43 @@
+name: hub
+
+# Postet die im Reel-Hub geplanten echten Reels. Läuft alle 10 Minuten; ohne fälligen Post endet er sofort.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hub
+  cancel-in-progress: false
+
+jobs:
+  geplante:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            poster
+            geplant
+            config.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q httpx==0.28.1 cryptography==50.0.2
+      - name: Git
+        run: |
+          git config user.name "auto-poster"
+          git config user.email "auto-poster@users.noreply.github.com"
+      - name: Geplante Reels
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          HUB_SCHLUESSEL: ${{ secrets.HUB_SCHLUESSEL }}
+          POSTER_GIT_SYNC: "1"
+          TZ: Europe/Berlin
+        run: python -m poster geplante

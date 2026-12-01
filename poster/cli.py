@@ -272,6 +272,46 @@ def ig_token(cfg: konf.Config, args) -> int:
     return 0
 
 
+def geplante(cfg: konf.Config, args) -> int:
+    """GitHub-Lauf: fällige geplante echte Reels posten."""
+    from . import geplant as gp
+    ablage = gp.Ablage(cfg.root, cfg.tz, git=os.environ.get("POSTER_GIT_SYNC") == "1")
+    faellig = [e for e in ablage.alle() if e["status"] in (gp.GEPLANT, gp.WIRD_GEPOSTET)]
+    print(f"{len(faellig)} geplante Reels offen.")
+    if not faellig:
+        return 0
+    schluessel = gp.schluessel_aus_umgebung(cfg.root)
+    # Früh merken, wenn der Schlüssel nicht passt (dann wird der Lauf rot und GitHub schickt eine Mail)
+    for e in faellig:
+        bin_pfad = ablage.ordner / f"{e['id']}.bin"
+        if bin_pfad.exists():
+            try:
+                gp.entschluesseln(bin_pfad.read_bytes(), schluessel)
+            except PosterFehler as exc:
+                print(f"{e['id']}: {exc}")
+                return 1
+    print("Schlüssel passt zu allen geplanten Videos.")
+    with _http() as http:
+        insta = _insta(cfg, http)
+        return ablage.faellige_posten(insta, gp.schluessel_aus_umgebung(cfg.root), lambda: datetime.now(cfg.tz))
+
+
+def hub_schluessel(cfg: konf.Config, args) -> int:
+    """Erzeugt einmalig den Schlüssel für geplante Videos und legt ihn als GitHub-Secret ab."""
+    import subprocess
+    from . import geplant as gp
+    from .iglogin import env_setzen
+    if konf.geheimnis("HUB_SCHLUESSEL", cfg.root):
+        print("HUB_SCHLUESSEL ist schon da.")
+        return 0
+    schluessel = gp.neuer_schluessel()
+    env_setzen(cfg.root / ".env", {"HUB_SCHLUESSEL": schluessel})
+    gh = cfg.root / "tools" / "gh"
+    subprocess.run([str(gh), "secret", "set", "HUB_SCHLUESSEL"], input=schluessel, text=True, check=True, cwd=cfg.root)
+    print("Schlüssel erzeugt, in .env und als GitHub-Secret gespeichert.")
+    return 0
+
+
 def hub_starten(cfg: konf.Config, args) -> int:
     from .hub import Hub
     Hub(cfg).starten(browser_oeffnen=not args.ohne_browser)
@@ -300,13 +340,15 @@ def main(argv=None) -> int:
     p.add_argument("--datei", default="test_01.mp4")
     sub.add_parser("ig-link", help="Plan B: Login-Link für Instagram ausgeben")
     sub.add_parser("ig-token", help="Plan B: Code aus der .env gegen einen 60-Tage-Token tauschen")
+    sub.add_parser("geplante", help="geplante echte Reels posten (macht GitHub automatisch)")
+    sub.add_parser("hub-schluessel", help="Schlüssel für geplante Reels einrichten (einmalig)")
     p = sub.add_parser("hub", help="Reel-Hub im Browser öffnen (echte Reels posten)")
     p.add_argument("--ohne-browser", action="store_true")
     args = parser.parse_args(argv)
 
     cfg = konf.laden()
     befehle = {"einlesen": einlesen, "plan": plan_zeigen, "pruefen": pruefen, "start": start, "stop": stop,
-               "status": status, "tick": tick, "ig-link": ig_link, "hub": hub_starten, "ig-token": ig_token, "test-insta": test_insta, "test-buffer": test_buffer}
+               "status": status, "tick": tick, "ig-link": ig_link, "hub": hub_starten, "geplante": geplante, "hub-schluessel": hub_schluessel, "ig-token": ig_token, "test-insta": test_insta, "test-buffer": test_buffer}
     try:
         return befehle[args.befehl](cfg, args)
     except PosterFehler as exc:

@@ -27,6 +27,14 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Die Videos braucht der Lauf nicht (Instagram und Buffer holen sie über GitHub Pages)
+          sparse-checkout: |
+            poster
+            config.json
+            state.json
+            videos/upload_plan.csv
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
