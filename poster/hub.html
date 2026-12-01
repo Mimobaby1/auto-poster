@@ -29,7 +29,7 @@ h1 span{color:var(--accent)}
 .tab{border:1px solid var(--line);background:var(--panel2);color:var(--fg);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit}
 .tab.aktiv{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .drop{border:2px dashed var(--line);border-radius:var(--radius);padding:38px 16px;text-align:center;color:var(--muted);cursor:pointer;transition:.15s}
-.drop.ueber{border-color:var(--accent);color:var(--fg);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+body.zieht .drop,.drop.ueber{border-color:var(--accent);color:var(--fg);background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .drop b{color:var(--fg);display:block;font-size:17px;margin-bottom:4px}
 .nummer{display:flex;gap:8px;align-items:center;margin-bottom:12px;color:var(--muted);font-size:14px}
 .nummer input{width:80px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit}
@@ -72,6 +72,7 @@ dialog p{color:var(--muted);margin:0 0 18px}
 .knoepfe button{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;cursor:pointer}
 .knoepfe .ja{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600}
 input[type=file]{display:none}
+body.zieht::after{content:"Loslassen, um das Video zu übernehmen";position:fixed;inset:12px;border:3px dashed var(--accent);border-radius:20px;background:color-mix(in srgb,var(--bg) 80%,transparent);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;pointer-events:none;z-index:10}
 .wann{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .wann input{padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;color-scheme:light dark}
 .hinweis{display:block;color:var(--muted);margin-top:8px;font-size:13px}
@@ -186,17 +187,34 @@ document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
 
 // ---------- Eigenes Video ----------
 const drop = $("#drop");
-["dragenter", "dragover"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add("ueber"); }));
-["dragleave", "drop"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove("ueber"); }));
-drop.addEventListener("drop", ev => ev.dataTransfer.files[0] && hochladen(ev.dataTransfer.files[0]));
+// Die ganze Seite nimmt Videos an – egal, wo du loslässt, und auch im Tab „Vor/Nach dem Drop“.
+let ziehZaehler = 0;
+const hatDateien = ev => [...(ev.dataTransfer?.types || [])].includes("Files");
+window.addEventListener("dragenter", ev => { if (!hatDateien(ev)) return; ev.preventDefault(); ziehZaehler++; document.body.classList.add("zieht"); });
+window.addEventListener("dragover", ev => { if (!hatDateien(ev)) return; ev.preventDefault(); ev.dataTransfer.dropEffect = "copy"; });
+window.addEventListener("dragleave", ev => { if (!hatDateien(ev)) return; if (--ziehZaehler <= 0) { ziehZaehler = 0; document.body.classList.remove("zieht"); } });
+window.addEventListener("drop", ev => {
+  ev.preventDefault(); ziehZaehler = 0; document.body.classList.remove("zieht");
+  const dt = ev.dataTransfer;
+  const datei = (dt.files && dt.files[0]) || [...(dt.items || [])].map(i => i.kind === "file" && i.getAsFile()).find(Boolean);
+  if (!datei) return melden("Da kam keine Datei an. Zieh das Video bitte aus dem Finder (oder aus Fotos erst auf den Schreibtisch exportieren).", "fehler");
+  hochladen(datei);
+});
 $("#datei").onchange = ev => ev.target.files[0] && hochladen(ev.target.files[0]);
 
 async function hochladen(datei) {
-  if (!/\.(mp4|mov|m4v)$/i.test(datei.name)) return melden("Bitte ein Video (.mp4 oder .mov).", "fehler");
+  if (!/\.(mp4|mov|m4v)$/i.test(datei.name) && !(datei.type || "").startsWith("video/"))
+    return melden(`„${datei.name}“ ist kein Video (.mp4 oder .mov).`, "fehler");
+  if (zustand.tab !== "eigen") document.querySelector('[data-tab=eigen]').click();
   drop.querySelector("b").textContent = `${datei.name} wird übernommen …`;
-  const d = await post("/api/upload", datei, {"X-Dateiname": encodeURIComponent(datei.name)});
+  melden(`${datei.name} wird übernommen …`);
+  let d;
+  try {
+    d = await post("/api/upload", datei, {"X-Dateiname": encodeURIComponent(datei.name), "X-Typ": datei.type || ""});
+  } catch (e) { d = {fehler: "Upload hat nicht geklappt – läuft das Hub-Fenster (Terminal) noch?"}; }
   drop.querySelector("b").textContent = "Video hier reinziehen";
   if (d.fehler) return melden(d.fehler, "fehler");
+  melden(`${datei.name} ist drin ✓`, "ok");
   waehlen(d.quelle, `Eigenes Video: <b>${esc(datei.name)}</b>`, []);
 }
 

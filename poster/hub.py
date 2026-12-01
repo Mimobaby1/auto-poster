@@ -318,8 +318,11 @@ class Hub:
                         return self._fehler("Datei leer oder größer als 1 GB.")
                     roh_name = unquote(self.headers.get("X-Dateiname", "video.mp4"))
                     name = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(roh_name).name)[-80:] or "video.mp4"
+                    typ = self.headers.get("X-Typ", "")
                     if not name.lower().endswith((".mp4", ".mov", ".m4v")):
-                        return self._fehler("Bitte ein Video (.mp4 oder .mov).")
+                        if not typ.startswith("video/"):
+                            return self._fehler("Bitte ein Video (.mp4 oder .mov).")
+                        name += ".mov" if "quicktime" in typ else ".mp4"
                     hub.uploads.mkdir(parents=True, exist_ok=True)
                     ziel = hub.uploads / f"{time.strftime('%Y%m%d-%H%M%S')}_{name}"
                     rest = laenge

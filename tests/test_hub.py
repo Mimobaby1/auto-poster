@@ -173,3 +173,11 @@ def test_planen_ueber_hub(server, monkeypatch):
     assert fake.captions == []      # nichts sofort gepostet
     _, body, _ = _req(port, "POST", "/api/abbrechen", json.dumps({"id": liste[0]["id"]}), {"X-Hub": "1"})
     assert json.loads(body) == {"ok": True}
+
+
+def test_upload_ohne_endung_aber_videotyp(server):
+    port, _, _ = server
+    status, body, _ = _req(port, "POST", "/api/upload", b"V", {"X-Hub": "1", "X-Dateiname": "IMG_1234", "X-Typ": "video/quicktime"})
+    assert status == 200 and json.loads(body)["quelle"].endswith("IMG_1234.mov")
+    status, _, _ = _req(port, "POST", "/api/upload", b"V", {"X-Hub": "1", "X-Dateiname": "bild.jpg", "X-Typ": "image/jpeg"})
+    assert status == 400
