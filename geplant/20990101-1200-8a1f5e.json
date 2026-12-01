@@ -4,7 +4,7 @@
   "caption": "TEST – wird abgebrochen",
   "quelle": "test",
   "fingerabdruck": "dummy",
-  "status": "geplant",
+  "status": "abgebrochen",
   "versuche": 0,
   "geplant_am": "2026-12-01T17:46:16+01:00"
 }
