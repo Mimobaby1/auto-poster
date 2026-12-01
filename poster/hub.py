@@ -374,6 +374,16 @@ class Hub:
                     except (ValueError, PosterFehler) as exc:
                         return self._fehler(str(exc))
                     return self._json({"ok": True})
+                if url.path == "/api/verschieben":
+                    try:
+                        daten = json.loads(self.rfile.read(laenge) or b"{}")
+                        zeit = datetime.fromisoformat(daten.get("zeit", "")).replace(tzinfo=hub.cfg.tz)
+                        e = hub.ablage.verschieben(daten.get("id", ""), zeit)
+                    except ValueError:
+                        return self._fehler("Bitte Datum und Uhrzeit auswählen.")
+                    except PosterFehler as exc:
+                        return self._fehler(str(exc))
+                    return self._json({"ok": True, "zeit": e["zeit"]})
                 if url.path == "/api/abbrechen":
                     try:
                         hub.ablage.abbrechen(json.loads(self.rfile.read(laenge) or b"{}").get("id", ""))

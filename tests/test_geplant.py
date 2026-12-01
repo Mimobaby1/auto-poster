@@ -126,3 +126,24 @@ def test_falscher_schluessel_wird_fehler_nach_drei_versuchen(ablage, video):
     for _ in range(4):
         rc = ablage.faellige_posten(insta, gp.neuer_schluessel(), lambda: JETZT + timedelta(hours=2), log=lambda *_: None)
     assert ablage.lesen(e["id"])["status"] == gp.FEHLER and insta.captions == [] and rc == 0
+
+
+def test_verschieben(ablage, video):
+    k = gp.neuer_schluessel()
+    e = ablage.planen(video, "cap", datetime(2026, 12, 2, 13, 0), "q", "fp", k, jetzt=JETZT)
+    neu = ablage.verschieben(e["id"], datetime(2026, 12, 4, 19, 30), jetzt=JETZT)
+    assert neu["zeit"] == "2026-12-04T19:30+01:00" and ablage.lesen(e["id"])["zeit"] == neu["zeit"]
+    insta = FakeInsta()
+    ablage.faellige_posten(insta, k, lambda: JETZT + timedelta(hours=2), log=lambda *_: None)
+    assert insta.publiziert == []                       # alte Zeit vorbei, aber nichts gepostet
+    ablage.faellige_posten(insta, k, lambda: datetime(2026, 12, 4, 19, 31, tzinfo=BER), log=lambda *_: None)
+    assert len(insta.publiziert) == 1
+    with pytest.raises(PosterFehler):                   # schon gepostet: nicht mehr verschiebbar
+        ablage.verschieben(e["id"], datetime(2026, 12, 5, 12, 0), jetzt=JETZT)
+
+
+def test_verschieben_nicht_in_vergangenheit(ablage, video):
+    e = ablage.planen(video, "cap", datetime(2026, 12, 2, 13, 0), "q", "fp", gp.neuer_schluessel(), jetzt=JETZT)
+    with pytest.raises(PosterFehler):
+        ablage.verschieben(e["id"], datetime(2026, 12, 2, 12, 2), jetzt=JETZT)
+    assert ablage.lesen(e["id"])["zeit"] == e["zeit"]

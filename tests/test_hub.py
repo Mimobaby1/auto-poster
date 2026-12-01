@@ -171,6 +171,11 @@ def test_planen_ueber_hub(server, monkeypatch):
     _, body, _ = _req(port, "POST", "/api/planen", json.dumps(nutz), {"X-Hub": "1"})
     assert json.loads(body)["doppelt"]["art"] == "geplant"
     assert fake.captions == []      # nichts sofort gepostet
+    _, body, _ = _req(port, "POST", "/api/verschieben", json.dumps({"id": liste[0]["id"], "zeit": "2099-01-02T20:15"}),
+                      {"X-Hub": "1"})
+    assert json.loads(body)["zeit"].startswith("2099-01-02T20:15")
+    _, body, _ = _req(port, "POST", "/api/verschieben", json.dumps({"id": liste[0]["id"], "zeit": ""}), {"X-Hub": "1"})
+    assert "fehler" in json.loads(body)
     _, body, _ = _req(port, "POST", "/api/abbrechen", json.dumps({"id": liste[0]["id"]}), {"X-Hub": "1"})
     assert json.loads(body) == {"ok": True}
 

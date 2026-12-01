@@ -80,6 +80,10 @@ body.zieht::after{content:"Loslassen, um das Video zu übernehmen";position:fixe
 .st{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--panel2);white-space:nowrap}
 .st.gepostet{color:var(--ok)} .st.fehler{color:var(--err)} .st.wird_gepostet{color:var(--warn)}
 .verlauf li .rechts{text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.verlauf li .aktionen{display:flex;gap:10px}
+.umplanen{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.umplanen input{padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;font-size:13px;color-scheme:light dark}
+.umplanen .ja{border:0;border-radius:8px;padding:6px 12px;background:var(--accent);color:var(--accent-fg);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
@@ -377,16 +381,40 @@ async function geplant() {
     <li><span>${esc(e.caption.split("\n")[0].slice(0, 70))}${e.fehler ? `<br><small style="color:var(--err)">${esc(e.fehler)}</small>` : ""}</span>
     <span class="rechts"><small>${e.zeit.slice(8, 10)}.${e.zeit.slice(5, 7)}. ${e.zeit.slice(11, 16)} Uhr</small>
     <span class="st ${e.status}">${STATUS[e.status] || e.status}</span>
-    ${e.status === "geplant" ? `<button class="link" data-id="${esc(e.id)}">abbrechen</button>` : ""}
+    ${e.status === "geplant" ? `<span class="aktionen"><button class="link aendern" data-id="${esc(e.id)}" data-zeit="${esc(e.zeit)}">Zeit ändern</button>
+      <button class="link abbrechen" data-id="${esc(e.id)}">abbrechen</button></span>` : ""}
     ${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">ansehen</a>` : ""}</span></li>`).join("")
     : "<li><small>Nichts geplant.</small></li>";
-  document.querySelectorAll("#geplant .link").forEach(b => b.onclick = async () => {
+  document.querySelectorAll("#geplant .aendern").forEach(b => b.onclick = () => umplanen(b));
+  document.querySelectorAll("#geplant .abbrechen").forEach(b => b.onclick = async () => {
     if (!confirm("Diesen geplanten Post abbrechen?")) return;
     b.textContent = "…";
     const r = await post("/api/abbrechen", JSON.stringify({id: b.dataset.id}), {"Content-Type": "application/json"});
     if (r.fehler) alert(r.fehler);
     geplant();
   });
+}
+function umplanen(knopf) {
+  const rechts = knopf.closest(".rechts");
+  if (rechts.querySelector(".umplanen")) return;
+  const form = document.createElement("span");
+  form.className = "umplanen";
+  form.innerHTML = `<input type="date"> <input type="time" step="300">
+    <button class="ja">Speichern</button> <button class="link">zurück</button>`;
+  const [datum, uhr] = form.querySelectorAll("input");
+  datum.value = knopf.dataset.zeit.slice(0, 10); uhr.value = knopf.dataset.zeit.slice(11, 16);
+  rechts.appendChild(form);
+  form.querySelector(".link").onclick = () => form.remove();
+  form.querySelector(".ja").onclick = async ev => {
+    if (!datum.value || !uhr.value) return alert("Bitte Datum und Uhrzeit auswählen.");
+    ev.target.disabled = true; ev.target.textContent = "…";
+    const r = await post("/api/verschieben", JSON.stringify({id: knopf.dataset.id, zeit: `${datum.value}T${uhr.value}`}),
+      {"Content-Type": "application/json"});
+    if (r.fehler) { alert(r.fehler); ev.target.disabled = false; ev.target.textContent = "Speichern"; return; }
+    const [j, m, t] = datum.value.split("-");
+    melden(`Neue Zeit: ${t}.${m}.${j} um ${uhr.value} Uhr ✓`, "ok");
+    geplant();
+  };
 }
 async function verfolgen(id) {
   const s = await fetch("/api/auftrag/" + id).then(r => r.json());
@@ -411,7 +439,7 @@ async function verlauf() {
 }
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c])); }
 
-aktualisieren(true); verlauf(); geplant(); setInterval(geplant, 60000);
+aktualisieren(true); verlauf(); geplant(); setInterval(() => document.querySelector(".umplanen") || geplant(), 60000);
 </script>
 </body>
 </html>

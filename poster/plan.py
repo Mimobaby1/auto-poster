@@ -53,6 +53,8 @@ def posts(cfg: Config, start: date = None, csv_pfad: Path = None) -> List[Post]:
             raise ValueError(f"Unbekanntes Ziel in upload_plan.csv: {ziel}")
         termin = datetime.combine(start + timedelta(days=tag - 1), _uhrzeit(uhr), tzinfo=cfg.tz)
         video = z["Video"].strip()
+        if f"t{tag:02d}_{ziel}" in cfg.auslassen:
+            continue
         ergebnis.append(Post(
             id=f"t{tag:02d}_{ziel}", tag=tag, ziel=ziel, plattform=plattform, video=video,
             datei=f"{video}.mp4", caption=z["Caption-Vorschlag"].strip(), termin=termin,

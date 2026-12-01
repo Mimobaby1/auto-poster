@@ -1,6 +1,6 @@
 {
-  "start_datum": null,
-  "aktiv": false,
+  "start_datum": "2026-12-01",
+  "aktiv": true,
   "zeitzone": "Europe/Berlin",
   "quelle": "../Kmas-Cutter/projekte/real-man/ausgabe/promos/3_test",
   "media_base_url": "https://mimobaby1.github.io/auto-poster",
@@ -38,5 +38,9 @@
       "#hiphop"
     ],
     "hashtags_anzahl": 5
-  }
+  },
+  "auslassen": [
+    "t01_insta_test_2",
+    "t01_insta_test_3"
+  ]
 }

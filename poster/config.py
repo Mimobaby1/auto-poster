@@ -7,7 +7,7 @@ import os
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,6 +27,7 @@ class Config:
     tiktok_zeit: str
     tiktok_kanaele: Dict[str, str]
     buffer_vorrat: int
+    auslassen: List[str] = field(default_factory=list)   # Post-IDs, die nicht gepostet werden (Ausnahmen)
     pfad: Path = field(default=ROOT / "config.json", repr=False)
 
     @property
@@ -67,6 +68,7 @@ def laden(pfad: Path = ROOT / "config.json") -> Config:
         tiktok_zeit=data["tiktok_zeit"],
         tiktok_kanaele=dict(data["tiktok_kanaele"]),
         buffer_vorrat=int(data.get("buffer_vorrat", 10)),
+        auslassen=list(data.get("auslassen", [])),
         pfad=pfad,
     )
 

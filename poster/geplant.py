@@ -144,6 +144,25 @@ class Ablage:
         if self.git:
             git_senden(self.root, "hub: geplantes Reel abgebrochen")
 
+    def verschieben(self, pid: str, zeit: datetime, jetzt: Optional[datetime] = None) -> dict:
+        """Neue Uhrzeit für einen geplanten Post. Geht nur, solange er noch nicht läuft."""
+        jetzt = jetzt or datetime.now(self.tz)
+        if zeit.tzinfo is None:
+            zeit = zeit.replace(tzinfo=self.tz)
+        if zeit < jetzt + MIN_VORLAUF:
+            raise PosterFehler("Die Uhrzeit muss mindestens 5 Minuten in der Zukunft liegen.")
+        if self.git:
+            git_holen(self.root)
+        if not self._json(pid).exists():
+            raise PosterFehler("Diesen geplanten Post gibt es nicht mehr.")
+        eintrag = self.lesen(pid)
+        if eintrag["status"] != GEPLANT:
+            raise PosterFehler("Der Post läuft schon oder ist fertig – die Zeit lässt sich nicht mehr ändern.")
+        alt = datetime.fromisoformat(eintrag["zeit"])
+        eintrag["zeit"] = zeit.isoformat(timespec="minutes")
+        self._setzen(eintrag, f"hub: Reel verschoben von {alt:%d.%m. %H:%M} auf {zeit:%d.%m. %H:%M}")
+        return eintrag
+
     def _setzen(self, eintrag: dict, nachricht: str, **werte) -> None:
         eintrag.update(werte)
         self.schreiben(eintrag)

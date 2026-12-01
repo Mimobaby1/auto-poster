@@ -28,7 +28,7 @@ CSV = """﻿Tag;Ziel;Datei;Video;Hook (im Bild);Lyrics;Songstelle;Länge (s);Kon
 def cfg(tmp_path):
     shutil.copy(ROOT / "config.json", tmp_path / "config.json")
     data = json.loads((tmp_path / "config.json").read_text())
-    data.update(start_datum="2026-12-01", aktiv=True, media_base_url="https://x.github.io/repo",
+    data.update(start_datum="2026-12-01", aktiv=True, auslassen=[], media_base_url="https://x.github.io/repo",
                 tiktok_kanaele={"tiktok_acc1": "k1", "tiktok_acc2": "k2", "tiktok_acc3": "k3"})
     (tmp_path / "config.json").write_text(json.dumps(data))
     (tmp_path / "videos").mkdir()

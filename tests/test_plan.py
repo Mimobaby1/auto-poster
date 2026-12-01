@@ -50,3 +50,11 @@ def test_login_link():
     url = login_link("123", "https://mimobaby1.github.io/auto-poster/callback.html")
     assert "client_id=123" in url and "instagram_business_content_publish" in url
     assert "redirect_uri=https%3A%2F%2Fmimobaby1.github.io%2Fauto-poster%2Fcallback.html" in url
+
+
+def test_auslassen_nimmt_posts_raus(cfg):
+    from poster import plan as pl
+    cfg.auslassen = ["t01_insta_test_2", "t01_insta_test_3"]
+    ids = [p.id for p in pl.posts(cfg)]
+    assert "t01_insta_test_1" in ids and "t01_tiktok_acc2" in ids and "t02_insta_test_2" in ids
+    assert "t01_insta_test_2" not in ids and "t01_insta_test_3" not in ids and len(ids) == 10

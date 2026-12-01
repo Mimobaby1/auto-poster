@@ -52,7 +52,7 @@ Doppelklick auf **`Reel-Hub starten.command`** öffnet eine Seite im Browser (nu
 1. Video wählen: eigenes Video reinziehen **oder** ein Promo aus „Vor dem Drop“ / „Nach dem Drop“ über die Nummer (mit oder ohne Song).
 2. Caption schreiben; Hook-Vorschläge aus dem Cutter lassen sich per Klick übernehmen.
 3. Hashtags kommen automatisch (fest: `#realman #kmasbaby #deutschrap`, dazu zwei wechselnde; in `config.json` unter `hub` änderbar) und lassen sich entfernen oder ergänzen.
-4. **Wann?** „Jetzt“ postet sofort von deinem Mac. „Datum & Uhrzeit“ plant das Reel: Das Video wird verschlüsselt (Schlüssel `HUB_SCHLUESSEL`, nur in `.env` und als GitHub-Secret) in `geplant/` abgelegt, und der GitHub-Lauf `hub` (alle 10 Minuten) postet es zur Uhrzeit, auch wenn der Mac aus ist. Etwa 5–15 Minuten Verzug, max. 95 MB pro Video. Geplante Posts lassen sich in der Liste „Geplant“ abbrechen.
+4. **Wann?** „Jetzt“ postet sofort von deinem Mac. „Datum & Uhrzeit“ plant das Reel: Das Video wird verschlüsselt (Schlüssel `HUB_SCHLUESSEL`, nur in `.env` und als GitHub-Secret) in `geplant/` abgelegt, und der GitHub-Lauf `hub` (alle 10 Minuten) postet es zur Uhrzeit, auch wenn der Mac aus ist. Etwa 5–15 Minuten Verzug, max. 95 MB pro Video. Geplante Posts lassen sich in der Liste „Geplant“ nachträglich verschieben („Zeit ändern“) oder abbrechen, solange sie noch nicht laufen.
 5. Es geht immer als normales Reel (kein Testreel) auf den Main-Insta.
 
 Das Video wird direkt von deinem Mac zu Instagram hochgeladen; es landet nirgends öffentlich. Was gepostet wurde, steht in `hub_daten/verlauf.json`; dasselbe Video nochmal zu posten fragt erst nach.
