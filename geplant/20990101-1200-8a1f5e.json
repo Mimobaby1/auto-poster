@@ -1,0 +1,10 @@
+{
+  "id": "20990101-1200-8a1f5e",
+  "zeit": "2099-01-01T12:00+01:00",
+  "caption": "TEST – wird abgebrochen",
+  "quelle": "test",
+  "fingerabdruck": "dummy",
+  "status": "geplant",
+  "versuche": 0,
+  "geplant_am": "2026-12-01T17:46:16+01:00"
+}
