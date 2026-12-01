@@ -6,5 +6,11 @@
     "gepostet_um": "2026-12-01T19:35:02+01:00",
     "media_id": "18133597582867004",
     "status": "gepostet"
+  },
+  "t01_tiktok_acc1": {
+    "buffer_id": "6b0f135950976ccd5081ee03",
+    "geaendert": "2026-12-01T18:35:06+00:00",
+    "status": "eingeplant",
+    "termin": "2026-12-01T19:45:05.048524+01:00"
   }
 }
