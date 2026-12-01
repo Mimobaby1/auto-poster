@@ -44,3 +44,14 @@ poster/ablauf.py   ein Lauf: fällige Reels posten (verpasste nachholen, 30 min 
 - Ein Reel ohne Testreel-Markierung wird nie gepostet. Lehnt Instagram sie ab, bricht der Post ab und der Lauf wird rot.
 - Kein Doppelpost: Der Stand wird vor dem Veröffentlichen gespeichert und gepusht, und ein neuer Lauf prüft zuerst den Container-Status bei Instagram.
 - Ein Fehler macht den Lauf rot, und GitHub schickt dir eine E-Mail. Nach 3 Fehlversuchen wird ein Post übersprungen; `status` zeigt ihn an.
+
+## Reel-Hub (echte Reels von Hand)
+
+Doppelklick auf **`Reel-Hub starten.command`** öffnet eine Seite im Browser (nur auf deinem Mac, 127.0.0.1:8765):
+
+1. Video wählen: eigenes Video reinziehen **oder** ein Promo aus „Vor dem Drop“ / „Nach dem Drop“ über die Nummer (mit oder ohne Song).
+2. Caption schreiben; Hook-Vorschläge aus dem Cutter lassen sich per Klick übernehmen.
+3. Hashtags kommen automatisch (fest: `#realman #kmasbaby #deutschrap`, dazu zwei wechselnde; in `config.json` unter `hub` änderbar) und lassen sich entfernen oder ergänzen.
+4. „Als echtes Reel posten“ → das Video geht sofort als normales Reel (kein Testreel) auf den Main-Insta.
+
+Das Video wird direkt von deinem Mac zu Instagram hochgeladen; es landet nirgends öffentlich. Was gepostet wurde, steht in `hub_daten/verlauf.json`; dasselbe Video nochmal zu posten fragt erst nach.

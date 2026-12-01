@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel-Hub</title>
+<style>
+:root{
+  --bg:#0e0e10;--panel:#17171a;--panel2:#1f1f23;--line:#2c2c31;--fg:#f2f2f3;--muted:#9a9aa3;
+  --accent:#ff3b6b;--accent-fg:#fff;--ok:#3ccf7a;--warn:#ffb020;--err:#ff5a5a;--radius:14px;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f4f4f6;--panel:#fff;--panel2:#f0f0f3;--line:#e1e1e6;--fg:#141416;--muted:#6b6b75;--ok:#14894a;--warn:#a86600;--err:#c62828}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+h1{font-size:26px;margin:0;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.konto{font-size:14px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.konto b{color:var(--fg)}
+.badge-echt{display:inline-block;font-size:12px;font-weight:600;background:var(--accent);color:var(--accent-fg);padding:3px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--panel2);color:var(--fg);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit}
+.tab.aktiv{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:38px 16px;text-align:center;color:var(--muted);cursor:pointer;transition:.15s}
+.drop.ueber{border-color:var(--accent);color:var(--fg);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.drop b{color:var(--fg);display:block;font-size:17px;margin-bottom:4px}
+.nummer{display:flex;gap:8px;align-items:center;margin-bottom:12px;color:var(--muted);font-size:14px}
+.nummer input{width:80px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:340px;overflow:auto;padding-right:4px}
+.promo{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--panel2);color:var(--fg);border-radius:12px;padding:10px;cursor:pointer;font:inherit}
+.promo .nr{font-size:20px;font-weight:700;min-width:30px;font-variant-numeric:tabular-nums}
+.promo small{display:block;color:var(--muted);font-size:12px}
+.promo.aktiv{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.promo .gep{color:var(--ok);font-size:11px}
+.song{display:flex;gap:6px;margin-top:12px}
+.vorschau{display:flex;justify-content:center;background:#000;border-radius:var(--radius);overflow:hidden;aspect-ratio:9/16;max-height:520px}
+.vorschau video{width:100%;height:100%;object-fit:contain}
+.vorschau .leer{color:#777;align-self:center;font-size:14px;padding:20px;text-align:center}
+.auswahl{margin-top:10px;font-size:14px;color:var(--muted)}
+.auswahl b{color:var(--fg)}
+textarea{width:100%;min-height:110px;resize:vertical;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit}
+.hooks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--fg);padding:5px 10px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip.tag{background:color-mix(in srgb,var(--accent) 14%,var(--panel2));border-color:transparent}
+.chip.tag i{font-style:normal;color:var(--muted);margin-left:6px}
+.zeile{display:flex;justify-content:space-between;align-items:center;margin-top:16px;margin-bottom:6px;font-size:13px;color:var(--muted)}
+.link{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;font-size:13px;padding:0}
+.tagneu{display:flex;gap:6px;margin-top:6px}
+.tagneu input{flex:1;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit}
+pre.final{white-space:pre-wrap;background:var(--panel2);border-radius:12px;padding:12px;font-family:inherit;font-size:13px;line-height:1.45;margin:6px 0 0;color:var(--fg);min-height:44px}
+.posten{width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-fg);font-family:inherit;font-weight:600;font-size:17px;cursor:pointer}
+.posten:disabled{opacity:.4;cursor:not-allowed}
+.status{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--panel2);font-size:14px;display:none}
+.status.ok{color:var(--ok)} .status.fehler{color:var(--err)}
+.status a{color:inherit;font-weight:600}
+.verlauf{margin-top:18px}
+.verlauf li{list-style:none;padding:10px 0;border-top:1px solid var(--line);font-size:14px;display:flex;gap:10px;justify-content:space-between}
+.verlauf ul{padding:0;margin:0}
+.verlauf small{color:var(--muted)}
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:16px;padding:22px;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{margin:0 0 8px}
+dialog p{color:var(--muted);margin:0 0 18px}
+.knoepfe{display:flex;gap:8px;justify-content:flex-end}
+.knoepfe button{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;cursor:pointer}
+.knoepfe .ja{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Reel<span>-Hub</span> <span class="badge-echt">echtes Reel</span></h1>
+    <div class="konto" id="konto">Instagram wird geprüft …</div>
+  </header>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>1 · Video</h2>
+      <div class="tabs" id="tabs">
+        <button class="tab aktiv" data-tab="eigen">Eigenes Video</button>
+        <button class="tab" data-tab="vor">Vor dem Drop</button>
+        <button class="tab" data-tab="nach">Nach dem Drop</button>
+      </div>
+
+      <div id="tab-eigen">
+        <label class="drop" id="drop">
+          <b>Video hier reinziehen</b>
+          oder klicken und auswählen (.mp4 / .mov)
+          <input type="file" id="datei" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v">
+        </label>
+      </div>
+
+      <div id="tab-promo" hidden>
+        <div class="nummer">Nummer <input type="number" id="nummer" min="1" placeholder="z. B. 3"></div>
+        <div class="liste" id="liste"></div>
+        <div class="song">
+          <button class="chip" data-song="1" id="mitSong">mit Song</button>
+          <button class="chip" data-song="0" id="ohneSong">ohne Song</button>
+        </div>
+      </div>
+
+      <div class="auswahl" id="auswahl">Noch kein Video ausgewählt.</div>
+    </section>
+
+    <section class="card">
+      <h2>Vorschau</h2>
+      <div class="vorschau" id="vorschau"><div class="leer">Hier erscheint dein Video</div></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:18px">
+    <h2>2 · Caption</h2>
+    <textarea id="text" placeholder="Schreib deine Caption …"></textarea>
+    <div class="hooks" id="hooks"></div>
+
+    <div class="zeile"><span>Hashtags (automatisch)</span><button class="link" id="mischen">neu mischen</button></div>
+    <div class="hooks" id="tags"></div>
+    <div class="tagneu"><input id="tagEingabe" placeholder="eigenen Hashtag hinzufügen, Enter"></div>
+
+    <div class="zeile"><span>So sieht die Caption aus</span><span id="zeichen"></span></div>
+    <pre class="final" id="final"></pre>
+
+    <button class="posten" id="posten" disabled>Als echtes Reel posten</button>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section class="card verlauf">
+    <h2>Zuletzt gepostet</h2>
+    <ul id="verlauf"><li><small>Noch nichts.</small></li></ul>
+  </section>
+</main>
+
+<dialog id="frage">
+  <h3>Jetzt posten?</h3>
+  <p id="frageText"></p>
+  <div class="knoepfe"><button id="nein">Abbrechen</button><button class="ja" id="ja">Posten</button></div>
+</dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const zustand = {tab: "eigen", quelle: "", name: "", mitSong: true, promos: [], tags: [], hooks: []};
+const post = (url, body, headers = {}) => fetch(url, {method: "POST", body, headers: {"X-Hub": "1", ...headers}}).then(r => r.json());
+
+// ---------- Konto ----------
+fetch("/api/konto").then(r => r.json()).then(d => {
+  $("#konto").innerHTML = d.name ? `Postet auf <b>@${esc(d.name)}</b>` : `<span style="color:var(--err)">Instagram nicht verbunden</span>`;
+});
+
+// ---------- Tabs ----------
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("aktiv", x === b));
+  zustand.tab = b.dataset.tab;
+  $("#tab-eigen").hidden = zustand.tab !== "eigen";
+  $("#tab-promo").hidden = zustand.tab === "eigen";
+  if (zustand.tab !== "eigen") liste();
+});
+
+// ---------- Eigenes Video ----------
+const drop = $("#drop");
+["dragenter", "dragover"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add("ueber"); }));
+["dragleave", "drop"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove("ueber"); }));
+drop.addEventListener("drop", ev => ev.dataTransfer.files[0] && hochladen(ev.dataTransfer.files[0]));
+$("#datei").onchange = ev => ev.target.files[0] && hochladen(ev.target.files[0]);
+
+async function hochladen(datei) {
+  if (!/\.(mp4|mov|m4v)$/i.test(datei.name)) return melden("Bitte ein Video (.mp4 oder .mov).", "fehler");
+  drop.querySelector("b").textContent = `${datei.name} wird übernommen …`;
+  const d = await post("/api/upload", datei, {"X-Dateiname": encodeURIComponent(datei.name)});
+  drop.querySelector("b").textContent = "Video hier reinziehen";
+  if (d.fehler) return melden(d.fehler, "fehler");
+  waehlen(d.quelle, `Eigenes Video: <b>${esc(datei.name)}</b>`, []);
+}
+
+// ---------- Promos ----------
+async function liste() {
+  if (!zustand.promos.length) zustand.promos = (await fetch("/api/promos").then(r => r.json())).promos;
+  const items = zustand.promos.filter(p => p.gruppe === zustand.tab);
+  $("#liste").innerHTML = items.length ? items.map(p => `
+    <button class="promo ${zustand.quelle === "promo:" + p.id ? "aktiv" : ""}" data-id="${p.id}">
+      <span class="nr">${p.nr}</span>
+      <span>${esc(p.titel)}<small>${esc(p.laenge)} s${p.gepostet ? ` · <span class="gep">gepostet</span>` : ""}</small></span>
+    </button>`).join("") : `<small style="color:var(--muted)">Keine Videos gefunden.</small>`;
+  document.querySelectorAll(".promo").forEach(b => b.onclick = () => promoWaehlen(b.dataset.id));
+}
+function promoWaehlen(id) {
+  const p = zustand.promos.find(x => x.id === id);
+  if (!p) return;
+  waehlen("promo:" + id, `${p.gruppe === "vor" ? "Vor" : "Nach"} dem Drop <b>Nr. ${p.nr}</b> · ${esc(p.titel)}${p.gepostet ? ` · schon gepostet am ${p.gepostet.slice(0, 10)}` : ""}`, p.hooks);
+  liste();
+}
+$("#nummer").oninput = ev => {
+  const p = zustand.promos.find(x => x.gruppe === zustand.tab && x.nr === Number(ev.target.value));
+  if (p) promoWaehlen(p.id);
+};
+function songSetzen(mit) {
+  zustand.mitSong = mit;
+  $("#mitSong").classList.toggle("tag", mit); $("#ohneSong").classList.toggle("tag", !mit);
+  if (zustand.quelle.startsWith("promo:")) zeigen();
+}
+$("#mitSong").onclick = () => songSetzen(true);
+$("#ohneSong").onclick = () => songSetzen(false);
+songSetzen(true);
+
+// ---------- Auswahl + Vorschau ----------
+function waehlen(quelle, text, hooks) {
+  zustand.quelle = quelle;
+  zustand.hooks = hooks || [];
+  $("#auswahl").innerHTML = text;
+  $("#hooks").innerHTML = zustand.hooks.map(h => `<button class="chip" title="in die Caption übernehmen">${esc(h)}</button>`).join("");
+  document.querySelectorAll("#hooks .chip").forEach((b, i) => b.onclick = () => { $("#text").value = zustand.hooks[i]; aktualisieren(true); });
+  zeigen();
+  aktualisieren();
+}
+function zeigen() {
+  const song = zustand.quelle.startsWith("promo:") ? (zustand.mitSong ? 1 : 0) : 1;
+  $("#vorschau").innerHTML = `<video src="/media/${encodeURIComponent(zustand.quelle)}?song=${song}" controls playsinline loop></video>`;
+}
+
+// ---------- Caption + Hashtags ----------
+let warte;
+$("#text").oninput = () => { clearTimeout(warte); warte = setTimeout(() => aktualisieren(true), 350); };
+$("#mischen").onclick = () => aktualisieren(true);
+$("#tagEingabe").onkeydown = ev => {
+  if (ev.key !== "Enter") return;
+  const t = ev.target.value.trim().replace(/^#*/, "#").replace(/\s+/g, "");
+  if (t.length > 1 && !zustand.tags.includes(t)) zustand.tags.push(t);
+  ev.target.value = ""; zeichnen();
+};
+async function aktualisieren(neu) {
+  if (neu || !zustand.tags.length) {
+    const d = await fetch("/api/hashtags?caption=" + encodeURIComponent($("#text").value)).then(r => r.json());
+    zustand.tags = d.tags;
+  }
+  zeichnen();
+}
+function zeichnen() {
+  $("#tags").innerHTML = zustand.tags.map((t, i) => `<button class="chip tag" data-i="${i}">${esc(t)}<i>×</i></button>`).join("");
+  document.querySelectorAll("#tags .chip").forEach(b => b.onclick = () => { zustand.tags.splice(Number(b.dataset.i), 1); zeichnen(); });
+  const text = $("#text").value.trim();
+  const fin = (text + (text ? "\n\n" : "") + zustand.tags.join(" ")).trim();
+  $("#final").textContent = fin;
+  $("#zeichen").textContent = `${fin.length} / 2200`;
+  $("#posten").disabled = !zustand.quelle || !text;
+}
+
+// ---------- Posten ----------
+$("#posten").onclick = () => {
+  $("#frageText").textContent = "Das Video geht als echtes Reel raus und ist sofort für alle sichtbar.";
+  $("#frage").showModal();
+};
+$("#nein").onclick = () => $("#frage").close();
+$("#ja").onclick = async () => { $("#frage").close(); await posten(false); };
+
+async function posten(trotzdem) {
+  $("#posten").disabled = true;
+  melden("Wird vorbereitet …");
+  const d = await post("/api/posten", JSON.stringify({quelle: zustand.quelle, mit_song: zustand.mitSong,
+    text: $("#text").value, tags: zustand.tags, trotzdem}), {"Content-Type": "application/json"});
+  if (d.doppelt) {
+    if (confirm(`Dieses Video wurde schon am ${d.doppelt.zeit.replace("T", " um ").slice(0, 19)} gepostet. Trotzdem nochmal posten?`)) return posten(true);
+    melden("Abgebrochen.", ""); return zeichnen();
+  }
+  if (d.fehler) { melden(d.fehler, "fehler"); return zeichnen(); }
+  verfolgen(d.auftrag);
+}
+async function verfolgen(id) {
+  const s = await fetch("/api/auftrag/" + id).then(r => r.json());
+  if (!s.fertig) { melden(s.text); return setTimeout(() => verfolgen(id), 2000); }
+  if (s.fehler) { melden(`${s.text}: ${s.fehler}`, "fehler"); return zeichnen(); }
+  melden(`${s.text}${s.link ? ` · <a href="${esc(s.link)}" target="_blank" rel="noopener">auf Instagram ansehen</a>` : ""}`, "ok", true);
+  $("#text").value = ""; zustand.promos = []; zustand.quelle = ""; aktualisieren(true);
+  $("#auswahl").textContent = "Noch kein Video ausgewählt."; $("#hooks").innerHTML = "";
+  $("#vorschau").innerHTML = `<div class="leer">Hier erscheint dein Video</div>`;
+  if (zustand.tab !== "eigen") liste();
+  verlauf();
+}
+function melden(text, art = "", html = false) {
+  const s = $("#status"); s.style.display = "block"; s.className = "status " + art;
+  html ? s.innerHTML = text : s.textContent = text;
+}
+
+// ---------- Verlauf ----------
+async function verlauf() {
+  const d = await fetch("/api/verlauf").then(r => r.json());
+  $("#verlauf").innerHTML = d.verlauf.length ? d.verlauf.map(e => `
+    <li><span>${esc(e.caption.split("\n")[0].slice(0, 70))}<br><small>${esc(e.quelle.replace("promo:", "").replace("upload:", ""))}</small></span>
+    <small>${e.zeit.replace("T", " ").slice(0, 16)}${e.link ? `<br><a href="${esc(e.link)}" target="_blank" rel="noopener">ansehen</a>` : ""}</small></li>`).join("")
+    : "<li><small>Noch nichts.</small></li>";
+}
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c])); }
+
+aktualisieren(true); verlauf();
+</script>
+</body>
+</html>

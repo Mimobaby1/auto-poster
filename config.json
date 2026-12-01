@@ -18,5 +18,25 @@
     "tiktok_acc2": "6aff7956ece6dfde5f26d35e",
     "tiktok_acc3": "6aff7199ece6dfde5f26316f"
   },
-  "buffer_vorrat": 10
+  "buffer_vorrat": 10,
+  "hub": {
+    "promos": "../Kmas-Cutter/projekte/real-man/ausgabe/promos",
+    "port": 8765,
+    "hashtags_fest": [
+      "#realman",
+      "#kmasbaby",
+      "#deutschrap"
+    ],
+    "hashtags_wechselnd": [
+      "#rap",
+      "#newmusic",
+      "#deutschrapnewcomer",
+      "#trap",
+      "#rapdeutsch",
+      "#newcomer",
+      "#musik",
+      "#hiphop"
+    ],
+    "hashtags_anzahl": 5
+  }
 }

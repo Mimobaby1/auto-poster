@@ -272,6 +272,12 @@ def ig_token(cfg: konf.Config, args) -> int:
     return 0
 
 
+def hub_starten(cfg: konf.Config, args) -> int:
+    from .hub import Hub
+    Hub(cfg).starten(browser_oeffnen=not args.ohne_browser)
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m poster")
     sub = parser.add_subparsers(dest="befehl", required=True)
@@ -294,11 +300,13 @@ def main(argv=None) -> int:
     p.add_argument("--datei", default="test_01.mp4")
     sub.add_parser("ig-link", help="Plan B: Login-Link für Instagram ausgeben")
     sub.add_parser("ig-token", help="Plan B: Code aus der .env gegen einen 60-Tage-Token tauschen")
+    p = sub.add_parser("hub", help="Reel-Hub im Browser öffnen (echte Reels posten)")
+    p.add_argument("--ohne-browser", action="store_true")
     args = parser.parse_args(argv)
 
     cfg = konf.laden()
     befehle = {"einlesen": einlesen, "plan": plan_zeigen, "pruefen": pruefen, "start": start, "stop": stop,
-               "status": status, "tick": tick, "ig-link": ig_link, "ig-token": ig_token, "test-insta": test_insta, "test-buffer": test_buffer}
+               "status": status, "tick": tick, "ig-link": ig_link, "hub": hub_starten, "ig-token": ig_token, "test-insta": test_insta, "test-buffer": test_buffer}
     try:
         return befehle[args.befehl](cfg, args)
     except PosterFehler as exc:

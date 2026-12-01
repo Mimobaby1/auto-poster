@@ -82,6 +82,35 @@ class Instagram:
             raise PosterFehler("Instagram hat keine Container-ID geliefert.")
         return data["id"]
 
+    def echtes_reel_container(self, caption: str) -> tuple:
+        """Container für ein ECHTES Reel (kein Testreel) zum Hochladen einer lokalen Datei.
+        Gibt (container_id, upload_uri) zurück. Nur der Hub benutzt das, nie die Test-Kampagne."""
+        daten = {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true"}
+        data = _antwort(self.http.post(f"{self.basis}/{self.user_id}/media", data=daten,
+                                       headers=self.headers, timeout=60))
+        if not data.get("id") or not data.get("uri"):
+            raise PosterFehler("Instagram hat keine Upload-Adresse geliefert.")
+        return data["id"], data["uri"]
+
+    def datei_hochladen(self, upload_uri: str, pfad) -> None:
+        """Lädt die Videodatei direkt zu Instagram hoch (rupload, ohne öffentliche Adresse)."""
+        groesse = pfad.stat().st_size
+        token = self.headers["Authorization"].split(" ", 1)[1]
+        with pfad.open("rb") as f:
+            resp = self.http.post(upload_uri, content=f.read(), timeout=600, headers={
+                "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(groesse),
+            })
+        data = _antwort(resp)
+        if data.get("success") is False:
+            raise PosterFehler(f"Upload zu Instagram fehlgeschlagen: {data.get('message', data)}")
+
+    def permalink(self, media_id: str) -> str:
+        try:
+            return _antwort(self.http.get(f"{self.basis}/{media_id}", params={"fields": "permalink"},
+                                          headers=self.headers, timeout=30)).get("permalink", "")
+        except PosterFehler:
+            return ""
+
     def container_status(self, container_id: str) -> dict:
         return _antwort(self.http.get(f"{self.basis}/{container_id}", params={"fields": "status_code,status"},
                                       headers=self.headers, timeout=30))
