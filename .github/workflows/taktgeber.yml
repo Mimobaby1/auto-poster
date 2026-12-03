@@ -41,6 +41,7 @@ jobs:
           sparse-checkout: |
             poster
             geplant
+            analyse
             config.json
             state.json
             videos/upload_plan.csv

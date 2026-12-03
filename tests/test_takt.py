@@ -81,3 +81,13 @@ def test_schleife_ruft_befehle_und_endet(cfg):
     assert code == 0
     # erster Blick: Buffer auffüllen; 07:50 Reel mit Vorlauf; 08:02 geplantes Hub-Reel
     assert aufrufe == [("tick", "07:40"), ("tick", "07:50"), ("geplante", "08:02")]
+
+
+def test_analyse_einmal_taeglich_ab_10(cfg):
+    m = tk.Merker()
+    assert not tk.analyse_faellig(cfg, "", _uhr(cfg, "2026-12-02T09:59"), m)
+    assert tk.analyse_faellig(cfg, "2026-12-01", _uhr(cfg, "2026-12-02T10:00"), m)
+    assert not tk.analyse_faellig(cfg, "2026-12-02", _uhr(cfg, "2026-12-02T15:00"), m)
+    m.analyse = _uhr(cfg, "2026-12-02T10:00")     # fehlgeschlagen: nicht gleich wieder
+    assert not tk.analyse_faellig(cfg, "2026-12-01", _uhr(cfg, "2026-12-02T10:30"), m)
+    assert tk.analyse_faellig(cfg, "2026-12-01", _uhr(cfg, "2026-12-02T11:00"), m)

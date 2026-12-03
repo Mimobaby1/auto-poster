@@ -296,6 +296,29 @@ def geplante(cfg: konf.Config, args) -> int:
         return ablage.faellige_posten(insta, gp.schluessel_aus_umgebung(cfg.root), lambda: datetime.now(cfg.tz))
 
 
+def analyse(cfg: konf.Config, args) -> int:
+    """Zahlen holen und analyse/bericht.md + analyse/daten.csv schreiben."""
+    from . import analyse as an
+    state = st.State(cfg.root / "state.json", git_sync=False)
+    jetzt = datetime.now(cfg.tz)
+    with _http() as http:
+        buf = _buffer(cfg, http)
+        namen = {k["id"]: k.get("displayName") or k.get("name") for k in buf.kanaele()} if buf else {}
+        zeilen = an.sammeln(cfg, state, buf, _insta(cfg, http), namen, jetzt)
+    ordner = an.speichern(cfg.root, zeilen, an.bericht(zeilen, jetzt), jetzt)
+    print(f"{len(zeilen)} Posts ausgewertet → {ordner / 'bericht.md'}")
+    if os.environ.get("POSTER_GIT_SYNC") == "1":
+        from .geplant import _git
+        _git(cfg.root, "add", "-A", an.ORDNER)
+        if _git(cfg.root, "diff", "--cached", "--quiet", check=False).returncode:
+            _git(cfg.root, "commit", "-q", "-m", "analyse: Zahlen aktualisiert", "--", an.ORDNER)
+            for _ in range(3):
+                if _git(cfg.root, "push", "-q", check=False).returncode == 0:
+                    break
+                _git(cfg.root, "pull", "-q", "--rebase", "--autostash", check=False)
+    return 0
+
+
 def takt(cfg: konf.Config, args) -> int:
     """GitHub-Taktgeber: bleibt wach und postet pünktlich (siehe poster/takt.py)."""
     from . import takt as tk
@@ -347,6 +370,7 @@ def main(argv=None) -> int:
     sub.add_parser("ig-link", help="Plan B: Login-Link für Instagram ausgeben")
     sub.add_parser("ig-token", help="Plan B: Code aus der .env gegen einen 60-Tage-Token tauschen")
     sub.add_parser("geplante", help="geplante echte Reels posten (macht GitHub automatisch)")
+    sub.add_parser("analyse", help="Wie laufen die Videos? Bericht nach analyse/bericht.md")
     p = sub.add_parser("takt", help="Taktgeber: stundenlang wach bleiben und pünktlich posten (macht GitHub)")
     p.add_argument("--minuten", type=int, default=240)
     sub.add_parser("hub-schluessel", help="Schlüssel für geplante Reels einrichten (einmalig)")
@@ -356,7 +380,7 @@ def main(argv=None) -> int:
 
     cfg = konf.laden()
     befehle = {"einlesen": einlesen, "plan": plan_zeigen, "pruefen": pruefen, "start": start, "stop": stop,
-               "status": status, "tick": tick, "ig-link": ig_link, "hub": hub_starten, "geplante": geplante, "takt": takt, "hub-schluessel": hub_schluessel, "ig-token": ig_token, "test-insta": test_insta, "test-buffer": test_buffer}
+               "status": status, "tick": tick, "ig-link": ig_link, "hub": hub_starten, "geplante": geplante, "takt": takt, "analyse": analyse, "hub-schluessel": hub_schluessel, "ig-token": ig_token, "test-insta": test_insta, "test-buffer": test_buffer}
     try:
         return befehle[args.befehl](cfg, args)
     except PosterFehler as exc:

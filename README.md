@@ -26,6 +26,13 @@ Einrichtung: [EINRICHTUNG.md](EINRICHTUNG.md)
 .venv/bin/python -m pytest -q                  # Tests
 ```
 
+## Auswertung
+
+`python -m poster analyse` holt die Zahlen (TikTok über Buffer, Insta über die Graph-API) und schreibt
+`analyse/bericht.md` und `analyse/daten.csv`: Aufrufe, Ø Wiedergabezeit und Anteil gesehen je Post, neben
+Konzept, Lyrics, Länge und Hook aus `upload_plan.csv`. Der Taktgeber macht das jeden Tag ab 10 Uhr selbst
+und committet es. Für Insta-Aufrufe braucht der Token die Berechtigung `instagram_manage_insights`.
+
 ## Aufbau
 
 ```

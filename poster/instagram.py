@@ -111,6 +111,24 @@ class Instagram:
         except PosterFehler:
             return ""
 
+    REEL_METRIKEN = "views,reach,likes,comments,shares,saved,ig_reels_avg_watch_time"
+
+    def reel_zahlen(self, media_id: str) -> dict:
+        """Zahlen eines Reels. Ohne die Berechtigung instagram_manage_insights gibt es nur Likes und Kommentare;
+        dann steht `insights_fehlen` im Ergebnis."""
+        try:
+            data = _antwort(self.http.get(f"{self.basis}/{media_id}/insights", params={"metric": self.REEL_METRIKEN},
+                                          headers=self.headers, timeout=30)).get("data", [])
+            zahlen = {d["name"]: (d.get("values") or [{}])[0].get("value", 0) for d in data}
+            if "ig_reels_avg_watch_time" in zahlen:     # kommt in Millisekunden
+                zahlen["averageTimeWatched"] = round(zahlen.pop("ig_reels_avg_watch_time") / 1000, 2)
+            return zahlen
+        except PosterFehler as exc:
+            basis = _antwort(self.http.get(f"{self.basis}/{media_id}", params={"fields": "like_count,comments_count"},
+                                           headers=self.headers, timeout=30))
+            return {"likes": basis.get("like_count", 0), "comments": basis.get("comments_count", 0),
+                    "insights_fehlen": str(exc)}
+
     def container_status(self, container_id: str) -> dict:
         return _antwort(self.http.get(f"{self.basis}/{container_id}", params={"fields": "status_code,status"},
                                       headers=self.headers, timeout=30))

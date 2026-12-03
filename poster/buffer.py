@@ -26,6 +26,13 @@ Q_POSTS = """query Posts($org: OrganizationId!, $kanal: ChannelId!, $status: [Po
     pageInfo { hasNextPage endCursor }
   }
 }"""
+Q_GESENDET = """query Gesendet($org: OrganizationId!, $kanal: ChannelId!, $after: String) {
+  posts(first: 50, after: $after, input: {organizationId: $org, filter: {channelIds: [$kanal], status: [sent]},
+        sort: [{field: dueAt, direction: desc}]}) {
+    edges { node { id text sentAt externalLink metricsUpdatedAt metrics { type value } } }
+    pageInfo { hasNextPage endCursor }
+  }
+}"""
 M_POST = """mutation Einplanen($input: CreatePostInput!) {
   createPost(input: $input) {
     ... on PostActionSuccess { post { id dueAt status } }
@@ -85,6 +92,21 @@ class Buffer:
                                          "after": after})["posts"]
             ergebnis += [e["node"] for e in data["edges"]]
             if not data["pageInfo"]["hasNextPage"]:
+                return ergebnis
+            after = data["pageInfo"]["endCursor"]
+
+    def gesendet(self, kanal_id: str, ids: set = None) -> List[dict]:
+        """Veröffentlichte Posts mit Zahlen (views, reach, reactions, comments, shares, averageTimeWatched …).
+        Neueste zuerst; mit `ids` wird abgebrochen, sobald alle gesuchten Posts gefunden sind."""
+        ergebnis, after, offen = [], None, set(ids or ())
+        while True:
+            data = self._frage(Q_GESENDET, {"org": self.organisation(), "kanal": kanal_id, "after": after})["posts"]
+            for e in data["edges"]:
+                n = e["node"]
+                n["zahlen"] = {m["type"]: m["value"] for m in n.pop("metrics") or []}
+                ergebnis.append(n)
+                offen.discard(n["id"])
+            if not data["pageInfo"]["hasNextPage"] or (ids and not offen):
                 return ergebnis
             after = data["pageInfo"]["endCursor"]
 

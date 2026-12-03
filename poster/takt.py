@@ -19,11 +19,13 @@ from typing import Callable, List, Optional
 from . import plan as pl
 from . import state as st
 from .ablauf import VORLAUF
+from .analyse import stand
 from .config import Config
 
 WIEDERHOLEN_NACH = timedelta(minutes=15)   # fehlgeschlagenes Reel frühestens so spät erneut versuchen
 BUFFER_ALLE = timedelta(hours=1)           # TikTok-Vorrat bei Buffer so oft auffüllen
 HOLEN_ALLE = timedelta(minutes=2)          # so oft neue Hub-Planungen von GitHub holen
+ANALYSE_AB = 10                            # Uhrzeit, ab der die tägliche Auswertung läuft (Buffer hat dann nachgezählt)
 SCHRITT = 30                               # Sekunden zwischen zwei Blicken auf die Uhr
 
 
@@ -31,6 +33,7 @@ SCHRITT = 30                               # Sekunden zwischen zwei Blicken auf 
 class Merker:
     tick: Optional[datetime] = None        # letzter tick-Start
     geplante: Optional[datetime] = None    # letzter geplante-Start
+    analyse: Optional[datetime] = None     # letzter analyse-Start
 
 
 def _insta_faellig(cfg: Config, state: st.State, jetzt: datetime) -> List[datetime]:
@@ -63,6 +66,13 @@ def was_ist_faellig(cfg: Config, state: st.State, eintraege: List[dict], jetzt: 
         tick = True
     geplante = _neu_oder_wieder(_geplante_faellig(eintraege, jetzt), merker.geplante, jetzt)
     return tick, geplante
+
+
+def analyse_faellig(cfg: Config, stand: str, jetzt: datetime, merker: Merker) -> bool:
+    """Einmal am Tag ab 10 Uhr, solange die Kampagne läuft; nach einem Fehlschlag frühestens nach 1 h erneut."""
+    if not cfg.start_datum or jetzt.hour < ANALYSE_AB or stand == f"{jetzt:%Y-%m-%d}":
+        return False
+    return merker.analyse is None or jetzt - merker.analyse >= timedelta(hours=1)
 
 
 def _eintraege(root: Path) -> List[dict]:
@@ -100,6 +110,10 @@ def laufen(cfg_laden: Callable[[], Config], minuten: int, jetzt: Callable[[], da
         if tick:
             merker.tick = jetzt()
             fehler += befehl("tick") != 0
+        if not (tick or geplante) and analyse_faellig(cfg, stand(cfg.root), jetzt(), merker):
+            merker.analyse = jetzt()
+            befehl("analyse")     # ein Fehler hier ist kein Grund, den Lauf rot zu machen
+            continue
         if tick or geplante:
             zuletzt_geholt = None    # nach einem Lauf gleich den neuesten Stand holen
             continue
