@@ -1,11 +1,8 @@
 name: poster
 
-# Insta-Slots 08:00 / 13:00 / 19:00 Berliner Zeit. GitHub rechnet in UTC, darum laufen beide
-# Varianten (Winterzeit UTC+1 und Sommerzeit UTC+2); ein Lauf ohne fälligen Post endet sofort.
-# Jeder Lauf füllt außerdem den Buffer-Vorrat für TikTok auf.
+# Nur noch zum Anstoßen von Hand. Automatisch postet jetzt der Taktgeber (taktgeber.yml) –
+# GitHubs cron hat hier viele Läufe ausfallen lassen. Nicht gleichzeitig mit dem Taktgeber starten.
 on:
-  schedule:
-    - cron: "1 6,7,11,12,17,18 * * *"
   workflow_dispatch:
     inputs:
       trocken:

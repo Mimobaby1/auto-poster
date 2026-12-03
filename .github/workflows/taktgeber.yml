@@ -1,0 +1,73 @@
+name: taktgeber
+
+# GitHubs Zeitplan (cron) lässt viele Läufe ausfallen oder startet sie Stunden zu spät. Darum bleibt
+# ein Lauf hier 4 Stunden wach, postet Insta-Testreels und geplante Hub-Reels genau zur Uhrzeit und
+# startet am Ende selbst den nächsten Lauf. Der stündliche cron ist nur die Notfall-Absicherung,
+# falls die Kette einmal reißt: Läuft schon ein Taktgeber, endet der neue sofort.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      vorgaenger:
+        description: "Run-ID des Laufs, der diesen gestartet hat (setzt der Taktgeber selbst)"
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  takt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Läuft schon ein Taktgeber?
+        id: frei
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          andere=$(gh run list --repo "${{ github.repository }}" --workflow taktgeber.yml --status in_progress \
+                     --json databaseId --jq '.[].databaseId' | grep -v -x -e "${{ github.run_id }}" -e "${{ inputs.vorgaenger || 'x' }}" || true)
+          if [ -n "$andere" ]; then
+            echo "Taktgeber läuft schon ($andere) – nichts zu tun."
+            echo "frei=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "frei=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.frei.outputs.frei == 'true'
+        with:
+          sparse-checkout: |
+            poster
+            geplant
+            config.json
+            state.json
+            videos/upload_plan.csv
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        if: steps.frei.outputs.frei == 'true'
+        with:
+          python-version: "3.12"
+      - if: steps.frei.outputs.frei == 'true'
+        run: |
+          pip install -q httpx==0.28.1 cryptography==50.0.2
+          git config user.name "auto-poster"
+          git config user.email "auto-poster@users.noreply.github.com"
+      - name: Takt
+        id: takt
+        if: steps.frei.outputs.frei == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          HUB_SCHLUESSEL: ${{ secrets.HUB_SCHLUESSEL }}
+          POSTER_GIT_SYNC: "1"
+          TZ: Europe/Berlin
+        run: python -m poster takt --minuten 240
+      - name: Nächsten Taktgeber starten
+        # auch nach einem Fehler weitermachen, aber nicht, wenn jemand den Lauf von Hand abgebrochen hat
+        if: steps.frei.outputs.frei == 'true' && !cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run taktgeber.yml --repo "${{ github.repository }}" --ref main -f vorgaenger=${{ github.run_id }}

@@ -296,6 +296,12 @@ def geplante(cfg: konf.Config, args) -> int:
         return ablage.faellige_posten(insta, gp.schluessel_aus_umgebung(cfg.root), lambda: datetime.now(cfg.tz))
 
 
+def takt(cfg: konf.Config, args) -> int:
+    """GitHub-Taktgeber: bleibt wach und postet pünktlich (siehe poster/takt.py)."""
+    from . import takt as tk
+    return tk.laufen(lambda: konf.laden(cfg.pfad), args.minuten, lambda: datetime.now(cfg.tz))
+
+
 def hub_schluessel(cfg: konf.Config, args) -> int:
     """Erzeugt einmalig den Schlüssel für geplante Videos und legt ihn als GitHub-Secret ab."""
     import subprocess
@@ -341,6 +347,8 @@ def main(argv=None) -> int:
     sub.add_parser("ig-link", help="Plan B: Login-Link für Instagram ausgeben")
     sub.add_parser("ig-token", help="Plan B: Code aus der .env gegen einen 60-Tage-Token tauschen")
     sub.add_parser("geplante", help="geplante echte Reels posten (macht GitHub automatisch)")
+    p = sub.add_parser("takt", help="Taktgeber: stundenlang wach bleiben und pünktlich posten (macht GitHub)")
+    p.add_argument("--minuten", type=int, default=240)
     sub.add_parser("hub-schluessel", help="Schlüssel für geplante Reels einrichten (einmalig)")
     p = sub.add_parser("hub", help="Reel-Hub im Browser öffnen (echte Reels posten)")
     p.add_argument("--ohne-browser", action="store_true")
@@ -348,7 +356,7 @@ def main(argv=None) -> int:
 
     cfg = konf.laden()
     befehle = {"einlesen": einlesen, "plan": plan_zeigen, "pruefen": pruefen, "start": start, "stop": stop,
-               "status": status, "tick": tick, "ig-link": ig_link, "hub": hub_starten, "geplante": geplante, "hub-schluessel": hub_schluessel, "ig-token": ig_token, "test-insta": test_insta, "test-buffer": test_buffer}
+               "status": status, "tick": tick, "ig-link": ig_link, "hub": hub_starten, "geplante": geplante, "takt": takt, "hub-schluessel": hub_schluessel, "ig-token": ig_token, "test-insta": test_insta, "test-buffer": test_buffer}
     try:
         return befehle[args.befehl](cfg, args)
     except PosterFehler as exc:

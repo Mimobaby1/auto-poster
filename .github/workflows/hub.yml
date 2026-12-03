@@ -1,9 +1,7 @@
 name: hub
 
-# Postet die im Reel-Hub geplanten echten Reels. Läuft alle 10 Minuten; ohne fälligen Post endet er sofort.
+# Nur noch zum Anstoßen von Hand. Geplante Hub-Reels postet jetzt der Taktgeber (taktgeber.yml) pünktlich.
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:

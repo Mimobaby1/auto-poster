@@ -148,7 +148,7 @@ body.zieht::after{content:"Loslassen, um das Video zu übernehmen";position:fixe
         <input type="date" id="planDatum"> <input type="time" id="planZeit" step="300">
       </span>
     </div>
-    <small class="hinweis" id="planHinweis" hidden>Läuft über GitHub, dein Mac kann dann aus sein. Das Reel kommt etwa 5–15 Minuten nach der Uhrzeit.</small>
+    <small class="hinweis" id="planHinweis" hidden>Läuft über GitHub, dein Mac kann dann aus sein. Das Reel kommt etwa 1–3 Minuten nach der Uhrzeit.</small>
 
     <button class="posten" id="posten" disabled>Als echtes Reel posten</button>
     <div class="status" id="status"></div>
@@ -339,7 +339,7 @@ $("#posten").onclick = () => {
   $("#frage h3").textContent = zustand.planen ? "Reel planen?" : "Jetzt posten?";
   $("#ja").textContent = zustand.planen ? "Planen" : "Posten";
   $("#frageText").textContent = zustand.planen
-    ? `Das Video geht am ${planText()} als echtes Reel raus (etwa 5–15 Minuten später), auch wenn dein Mac aus ist.`
+    ? `Das Video geht am ${planText()} als echtes Reel raus (etwa 1–3 Minuten später), auch wenn dein Mac aus ist.`
     : "Das Video geht als echtes Reel raus und ist sofort für alle sichtbar.";
   $("#frage").showModal();
 };

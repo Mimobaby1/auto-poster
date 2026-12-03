@@ -28,13 +28,15 @@ def test_sommerzeit_utc(cfg):
     assert reel.termin.utcoffset().total_seconds() == 3600       # 08:00 Berlin = 07:00 UTC
 
 
-def test_workflow_cron_deckt_alle_slots():
-    """Jeder Insta-Slot muss im Winter und im Sommer von einem Cron-Lauf (UTC) abgedeckt sein."""
+def test_taktgeber_startet_sich_selbst_neu_und_laeuft_allein():
+    """Nur der Taktgeber postet automatisch; er startet den Nachfolger und keine anderen cron-Läufe stören."""
     from pathlib import Path
-    yml = (Path(__file__).resolve().parent.parent / ".github/workflows/poster.yml").read_text()
-    stunden = {int(h) for h in yml.split('cron: "1 ')[1].split(" ")[0].split(",")}
-    for slot in (8, 13, 19):
-        assert slot - 1 in stunden and slot - 2 in stunden
+    wf = Path(__file__).resolve().parent.parent / ".github/workflows"
+    takt = (wf / "taktgeber.yml").read_text()
+    assert "gh workflow run taktgeber.yml" in takt and "vorgaenger=${{ github.run_id }}" in takt
+    assert "python -m poster takt" in takt and "--status in_progress" in takt
+    for name in ("poster.yml", "hub.yml"):
+        assert "schedule:" not in (wf / name).read_text()
 
 
 def test_env_setzen_ersetzt_und_ergaenzt(tmp_path):
