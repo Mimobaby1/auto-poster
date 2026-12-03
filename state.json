@@ -27,8 +27,11 @@
   },
   "t02_insta_test_1": {
     "container_id": "18102429572552173",
-    "geaendert": "2026-12-03T06:54:01+00:00",
-    "status": "veroeffentlichen"
+    "fehler": null,
+    "geaendert": "2026-12-03T06:54:11+00:00",
+    "gepostet_um": "2026-12-03T07:54:11+01:00",
+    "media_id": "17913771132595980",
+    "status": "gepostet"
   },
   "t02_tiktok_acc1": {
     "buffer_id": "6b0f135dbeceb189cf8472c8",
