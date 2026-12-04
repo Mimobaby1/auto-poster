@@ -1,15 +1,15 @@
 # Auswertung Real-Man-Testkampagne
 
-Stand: 04.12.2026 01:26. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
+Stand: 04.12.2026 01:31. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
 
 ## Konten
 
-| Konto | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Anteil gesehen | Likes gesamt |
+| Konto | Posts | Ø Aufrufe | Ø Wiedergabe | (Anteil gesehen) | Likes gesamt |
 |---|---|---|---|---|---|
-| boibabimemes | 3 | 638 | 2.8 s | 0.34 | 13 |
-| insta | 7 | 111 | 2.8 s | 0.34 | 0 |
-| kmas.boi.baby | 3 | 0 | 0 s | 0.00 | 0 |
-| tk_boi6 | 3 | 0 | 0 s | 0.00 | 0 |
+| boibabimemes | 3 | 638 | 2.8 s | (0.34) | 13 |
+| insta | 7 | 111 | 2.8 s | (0.34) | 0 |
+| kmas.boi.baby | 3 | 0 | 0 s | (0.00) | 0 |
+| tk_boi6 | 3 | 0 | 0 s | (0.00) | 0 |
 
 - **boibabimemes:** Buffer hat noch keine Zahlen (kommen meist am nächsten Tag) (1 Post).
 - **kmas.boi.baby:** 2 Video(s) älter als 24 h mit **0 Aufrufen** – TikTok spielt das Konto gar nicht aus. Das liegt am Konto, nicht am Schnitt (siehe „Konto ohne Aufrufe“ unten).
@@ -19,40 +19,68 @@ Stand: 04.12.2026 01:26. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1×
 
 ## Was funktioniert? (nur Posts mit Aufrufen)
 
-Grundlage: 9 Posts. Bei weniger als 3 Posts pro Gruppe ist das nur ein Hinweis, kein Ergebnis. **Anteil gesehen** = Ø Wiedergabezeit ÷ Videolänge (1,0 = im Schnitt komplett).
+Grundlage: 9 Posts. Bei weniger als 3 Posts pro Gruppe ist das nur ein Hinweis, kein Ergebnis.
 
-### Konzept
+**Maßstab ist die Ø Wiedergabe in Sekunden**: Wie lange bleiben die Leute dran, egal wie lang das Video ist. Der **Anteil gesehen** (Wiedergabe ÷ Länge) steht nur zur Info daneben – er bevorzugt kurze Videos automatisch (wer nach 3 s wegwischt, hat von 6 s schon 50 %, von 12 s erst 25 % gesehen) und taugt deshalb nicht zum Vergleich verschieden langer Videos.
 
-| | Posts | Ø Aufrufe | Ø Anteil gesehen | Ø Likes |
-|---|---|---|---|---|
-| B-Roll auf dem Wort (wenig Daten) | 2 | 391 | 0.51 | 4 |
-| Nachts unterwegs (wenig Daten) | 1 | 122 | 0.43 | 0 |
-| Hook (wenig Daten) | 1 | 110 | 0.38 | 0 |
-| Frage (wenig Daten) | 1 | 116 | 0.37 | 0 |
-| Nachricht (wenig Daten) | 1 | 127 | 0.31 | 0 |
-| Flex (wenig Daten) | 1 | 50 | 0.20 | 0 |
-| Nacht (wenig Daten) | 1 | 108 | 0.19 | 0 |
-| Lifestyle (wenig Daten) | 1 | 639 | 0.17 | 5 |
+Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufrufe verteilen.
 
-### Lyrics im Bild
+### TikTok (2 Posts)
 
-| | Posts | Ø Aufrufe | Ø Anteil gesehen | Ø Likes |
-|---|---|---|---|---|
-| keine | 4 | 250 | 0.40 | 2 |
-| klein (wenig Daten) | 2 | 124 | 0.37 | 0 |
-| groß | 3 | 268 | 0.25 | 1.7 |
+#### Konzept
 
-### Länge
+| | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
+|---|---|---|---|---|---|---|
+| B-Roll auf dem Wort (wenig Daten) | 1 | 637 | 3.2 s | 6.2 s | (0.51) | 8 |
+| Lifestyle (wenig Daten) | 1 | 639 | 2.4 s | 13.8 s | (0.17) | 5 |
 
-| | Posts | Ø Aufrufe | Ø Anteil gesehen | Ø Likes |
-|---|---|---|---|---|
-| bis 8 s | 5 | 226 | 0.44 | 1.6 |
-| 8–12 s (wenig Daten) | 2 | 118 | 0.25 | 0 |
-| über 12 s (wenig Daten) | 2 | 344 | 0.18 | 2.5 |
+#### Lyrics im Bild
+
+| | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
+|---|---|---|---|---|---|---|
+| keine (wenig Daten) | 1 | 637 | 3.2 s | 6.2 s | (0.51) | 8 |
+| groß (wenig Daten) | 1 | 639 | 2.4 s | 13.8 s | (0.17) | 5 |
+
+#### Länge
+
+| | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
+|---|---|---|---|---|---|---|
+| bis 8 s (wenig Daten) | 1 | 637 | 3.2 s | 6.2 s | (0.51) | 8 |
+| über 12 s (wenig Daten) | 1 | 639 | 2.4 s | 13.8 s | (0.17) | 5 |
+
+### Instagram (7 Posts)
+
+#### Konzept
+
+| | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
+|---|---|---|---|---|---|---|
+| Nachricht (wenig Daten) | 1 | 127 | 3.6 s | 11.6 s | (0.31) | 0 |
+| B-Roll auf dem Wort (wenig Daten) | 1 | 145 | 3.2 s | 6.2 s | (0.51) | 0 |
+| Nachts unterwegs (wenig Daten) | 1 | 122 | 2.8 s | 6.5 s | (0.43) | 0 |
+| Flex (wenig Daten) | 1 | 50 | 2.7 s | 13.8 s | (0.20) | 0 |
+| Hook (wenig Daten) | 1 | 110 | 2.5 s | 6.5 s | (0.38) | 0 |
+| Frage (wenig Daten) | 1 | 116 | 2.4 s | 6.5 s | (0.37) | 0 |
+| Nacht (wenig Daten) | 1 | 108 | 2.2 s | 11.6 s | (0.19) | 0 |
+
+#### Lyrics im Bild
+
+| | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
+|---|---|---|---|---|---|---|
+| klein (wenig Daten) | 2 | 124 | 3.2 s | 9.1 s | (0.37) | 0 |
+| keine | 3 | 121 | 2.6 s | 8.1 s | (0.36) | 0 |
+| groß (wenig Daten) | 2 | 83 | 2.6 s | 10.2 s | (0.29) | 0 |
+
+#### Länge
+
+| | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
+|---|---|---|---|---|---|---|
+| 8–12 s (wenig Daten) | 2 | 118 | 2.9 s | 11.6 s | (0.25) | 0 |
+| bis 8 s | 4 | 123 | 2.7 s | 6.4 s | (0.42) | 0 |
+| über 12 s (wenig Daten) | 1 | 50 | 2.7 s | 13.8 s | (0.20) | 0 |
 
 ## Alle Posts
 
-| Tag | Konto | Video | Konzept | Lyrics | Länge | Hook | Aufrufe | Ø gesehen | Likes |
+| Tag | Konto | Video | Konzept | Lyrics | Länge | Hook | Aufrufe | Ø Wiedergabe (Anteil) | Likes |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | boibabimemes | test_03 | Lifestyle | groß | 13.8 s | ja ich krieg was ich will ich häng mit dieben | 639 | 2.4 s (0.17) | 5 |
 | 1 | insta | test_01 | Hook | keine | 6.5 s | shady hit mich up ich bin ein real man. | 110 | 2.5 s (0.38) | 0 |

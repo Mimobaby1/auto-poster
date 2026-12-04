@@ -131,7 +131,7 @@ def bericht(zeilen: List[dict], jetzt: datetime) -> str:
            "TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).", ""]
 
     # Konten
-    out += ["## Konten", "", "| Konto | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Anteil gesehen | Likes gesamt |",
+    out += ["## Konten", "", "| Konto | Posts | Ø Aufrufe | Ø Wiedergabe | (Anteil gesehen) | Likes gesamt |",
             "|---|---|---|---|---|---|"]
     konten = defaultdict(list)
     for z in zeilen:
@@ -141,7 +141,7 @@ def bericht(zeilen: List[dict], jetzt: datetime) -> str:
         likes = sum(z["likes"] or 0 for z in zs)
         out.append(f"| {konto} | {len(zs)} | {_f(_schnitt(z['views'] for z in zs), 0)} | "
                    f"{_f(_schnitt(z['avg_watch_s'] for z in zs), 1)} s | "
-                   f"{_f(_schnitt(z['watch_anteil'] for z in zs), 2)} | {likes} |")
+                   f"({_f(_schnitt(z['watch_anteil'] for z in zs), 2)}) | {likes} |")
         alte = [z for z in zs if _alt_genug(z, jetzt) and z["views"] is not None]
         if alte and all(z["views"] == 0 for z in alte):
             warnungen.append(f"**{konto}:** {len(alte)} Video(s) älter als 24 h mit **0 Aufrufen** – TikTok spielt das "
@@ -159,22 +159,33 @@ def bericht(zeilen: List[dict], jetzt: datetime) -> str:
         out += ["Noch keine Aufrufe – noch nichts zu vergleichen.", ""]
     else:
         out += [f"Grundlage: {len(gezeigt)} Posts. Bei weniger als {WENIG} Posts pro Gruppe ist das nur ein Hinweis, "
-                "kein Ergebnis. **Anteil gesehen** = Ø Wiedergabezeit ÷ Videolänge (1,0 = im Schnitt komplett).", ""]
-        for titel, schluessel in (("Konzept", lambda z: z["konzept"] or "?"),
-                                  ("Lyrics im Bild", lambda z: z["lyrics"] or "?"),
-                                  ("Länge", lambda z: _laengen_klasse(z["laenge_s"]))):
-            gruppen = defaultdict(list)
-            for z in gezeigt:
-                gruppen[schluessel(z)].append(z)
-            out += [f"### {titel}", "", "| | Posts | Ø Aufrufe | Ø Anteil gesehen | Ø Likes |", "|---|---|---|---|---|"]
-            for name, zs in sorted(gruppen.items(), key=lambda kv: -(_schnitt(z["watch_anteil"] for z in kv[1]) or 0)):
-                vorsicht = " (wenig Daten)" if len(zs) < WENIG else ""
-                out.append(f"| {name}{vorsicht} | {len(zs)} | {_f(_schnitt(z['views'] for z in zs), 0)} | "
-                           f"{_f(_schnitt(z['watch_anteil'] for z in zs), 2)} | {_f(_schnitt(z['likes'] for z in zs), 1)} |")
-            out.append("")
+                "kein Ergebnis.", "",
+                "**Maßstab ist die Ø Wiedergabe in Sekunden**: Wie lange bleiben die Leute dran, egal wie lang das "
+                "Video ist. Der **Anteil gesehen** (Wiedergabe ÷ Länge) steht nur zur Info daneben – er bevorzugt "
+                "kurze Videos automatisch (wer nach 3 s wegwischt, hat von 6 s schon 50 %, von 12 s erst 25 % gesehen) "
+                "und taugt deshalb nicht zum Vergleich verschieden langer Videos.", ""]
+        out += ["Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufrufe verteilen.", ""]
+        for plattform, name_p in ((pl.TIKTOK, "TikTok"), (pl.INSTA, "Instagram")):
+            teil = [z for z in gezeigt if z["plattform"] == plattform]
+            if not teil:
+                continue
+            out += [f"### {name_p} ({len(teil)} Posts)", ""]
+            for titel, schluessel in (("Konzept", lambda z: z["konzept"] or "?"),
+                                      ("Lyrics im Bild", lambda z: z["lyrics"] or "?"),
+                                      ("Länge", lambda z: _laengen_klasse(z["laenge_s"]))):
+                gruppen = defaultdict(list)
+                for z in teil:
+                    gruppen[schluessel(z)].append(z)
+                out += [f"#### {titel}", "", "| | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |", "|---|---|---|---|---|---|---|"]
+                for name, zs in sorted(gruppen.items(), key=lambda kv: -(_schnitt(z["avg_watch_s"] for z in kv[1]) or 0)):
+                    vorsicht = " (wenig Daten)" if len(zs) < WENIG else ""
+                    out.append(f"| {name}{vorsicht} | {len(zs)} | {_f(_schnitt(z['views'] for z in zs), 0)} | "
+                               f"{_f(_schnitt(z['avg_watch_s'] for z in zs), 1)} s | {_f(_schnitt(z['laenge_s'] for z in zs), 1)} s | "
+                               f"({_f(_schnitt(z['watch_anteil'] for z in zs), 2)}) | {_f(_schnitt(z['likes'] for z in zs), 1)} |")
+                out.append("")
 
     # Einzelne Videos
-    out += ["## Alle Posts", "", "| Tag | Konto | Video | Konzept | Lyrics | Länge | Hook | Aufrufe | Ø gesehen | Likes |",
+    out += ["## Alle Posts", "", "| Tag | Konto | Video | Konzept | Lyrics | Länge | Hook | Aufrufe | Ø Wiedergabe (Anteil) | Likes |",
             "|---|---|---|---|---|---|---|---|---|---|"]
     for z in sorted(zeilen, key=lambda z: (z["tag"], z["konto"])):
         hook = (z["hook"] or "")[:45].replace("|", "/")
