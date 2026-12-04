@@ -25,6 +25,8 @@ FELDER = ["id", "tag", "plattform", "konto", "video", "konzept", "lyrics", "laen
           "hook", "gepostet", "link", "views", "reach", "likes", "comments", "shares", "saved",
           "avg_watch_s", "watch_anteil", "zahlen_stand", "hinweis"]
 MIN_ALTER = timedelta(hours=24)      # erst ab diesem Alter sagen 0 Aufrufe etwas aus
+BEKANNT = {"Tag", "Ziel", "Datei", "Video", "Hook (im Bild)", "Lyrics", "Songstelle", "Länge (s)", "Konzept",
+           "Song-Start", "Caption-Vorschlag"}   # weitere Spalten in upload_plan.csv = Testmerkmale des Cutters
 WENIG = 3                            # unter so vielen Posts ist ein Vergleich nur ein Hinweis
 
 
@@ -69,7 +71,8 @@ def sammeln(cfg: Config, state: st.State, buffer=None, insta=None, kontonamen: D
         zeile.update({"id": p.id, "tag": p.tag, "plattform": p.plattform, "konto": _konto(cfg, p.ziel, kontonamen),
                  "video": p.video, "konzept": z.get("Konzept", ""), "lyrics": z.get("Lyrics", ""),
                  "laenge_s": _zahl(z.get("Länge (s)", "")), "songstelle": z.get("Songstelle", ""),
-                 "song_start": z.get("Song-Start", ""), "hook": z.get("Hook (im Bild)", "")})
+                 "song_start": z.get("Song-Start", ""), "hook": z.get("Hook (im Bild)", ""),
+                 "extra": {k.strip(): (v or "").strip() for k, v in z.items() if k and k.strip() not in BEKANNT}})
         if p.plattform == pl.INSTA:
             if e.get("status") != st.GEPOSTET or not e.get("media_id"):
                 continue
@@ -170,9 +173,12 @@ def bericht(zeilen: List[dict], jetzt: datetime) -> str:
             if not teil:
                 continue
             out += [f"### {name_p} ({len(teil)} Posts)", ""]
-            for titel, schluessel in (("Konzept", lambda z: z["konzept"] or "?"),
+            extra = sorted({k for z in teil for k in (z.get("extra") or {})})
+            for titel, schluessel in [("Konzept", lambda z: z["konzept"] or "?"),
                                       ("Lyrics im Bild", lambda z: z["lyrics"] or "?"),
-                                      ("Länge", lambda z: _laengen_klasse(z["laenge_s"]))):
+                                      ("Länge", lambda z: _laengen_klasse(z["laenge_s"]))] + [
+                                      (f"Testmerkmal: {k}", lambda z, k=k: (z.get("extra") or {}).get(k) or "?")
+                                      for k in extra]:
                 gruppen = defaultdict(list)
                 for z in teil:
                     gruppen[schluessel(z)].append(z)
@@ -216,9 +222,10 @@ def speichern(root: Path, zeilen: List[dict], text: str, jetzt: Optional[datetim
     ordner = root / ORDNER
     ordner.mkdir(exist_ok=True)
     with (ordner / "daten.csv").open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FELDER, delimiter=";", extrasaction="ignore")
+        extra = sorted({k for z in zeilen for k in (z.get("extra") or {})})
+        w = csv.DictWriter(f, fieldnames=FELDER + extra, delimiter=";", extrasaction="ignore")
         w.writeheader()
-        w.writerows(zeilen)
+        w.writerows({**z, **(z.get("extra") or {})} for z in zeilen)
     (ordner / "bericht.md").write_text(text, encoding="utf-8")
     (ordner / "stand.txt").write_text(f"{(jetzt or datetime.now()):%Y-%m-%d}\n", encoding="utf-8")
     return ordner
