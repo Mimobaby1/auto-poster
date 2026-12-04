@@ -319,6 +319,50 @@ def analyse(cfg: konf.Config, args) -> int:
     return 0
 
 
+def rohdaten(cfg: konf.Config, args) -> int:
+    """Alle Zahlen roh (Instagram-Insights, Buffer-Metriken) plus Bericht und Schnittliste in einen Ordner legen,
+    z. B. für den Wochenreport im Marketing-Ordner."""
+    import json
+    import shutil
+    import tempfile
+    from . import analyse as an
+    ziel = Path(args.ziel).expanduser()
+    ziel.mkdir(parents=True, exist_ok=True)
+    state = st.State(cfg.root / "state.json", git_sync=False)
+    jetzt = datetime.now(cfg.tz)
+    roh = {"abgerufen": jetzt.isoformat(timespec="minutes"), "instagram": {}, "tiktok": {}}
+    with _http() as http:
+        insta = _insta(cfg, http)
+        buf = _buffer(cfg, http)
+        namen = {k["id"]: k.get("displayName") or k.get("name") for k in buf.kanaele()} if buf else {}
+        if insta is not None:
+            roh["instagram"]["konto"] = insta.http.get(f"{insta.basis}/{insta.user_id}", headers=insta.headers,
+                                                       params={"fields": "username,followers_count,media_count"}).json()
+            metriken = insta.REEL_METRIKEN + ",total_interactions,ig_reels_video_view_total_time"
+            for pid, e in sorted(state.daten.items()):
+                if "insta" in pid and e.get("media_id"):
+                    r = insta.http.get(f"{insta.basis}/{e['media_id']}/insights", params={"metric": metriken},
+                                       headers=insta.headers).json()
+                    roh["instagram"][pid] = {"media_id": e["media_id"], "gepostet_um": e.get("gepostet_um"),
+                                             "insights": {d["name"]: d["values"][0]["value"] for d in r.get("data", [])},
+                                             "fehler": (r.get("error") or {}).get("message")}
+        if buf is not None:
+            for ziel_k, kanal in sorted(cfg.tiktok_kanaele.items()):
+                roh["tiktok"][namen.get(kanal, ziel_k)] = [
+                    {"text": p["text"], "gesendet": p["sentAt"], "link": (p["externalLink"] or "").split("?")[0],
+                     "zahlen_stand": p["metricsUpdatedAt"], "zahlen": p["zahlen"]} for p in buf.gesendet(kanal)]
+        zeilen = an.sammeln(cfg, state, buf, insta, namen, jetzt)
+    (ziel / "rohdaten.json").write_text(json.dumps(roh, indent=1, ensure_ascii=False), encoding="utf-8")
+    # nur in den Zielordner schreiben, nie ins Repo (dort committet der Taktgeber täglich)
+    with tempfile.TemporaryDirectory() as tmp:
+        ordner = an.speichern(Path(tmp), zeilen, an.bericht(zeilen, jetzt), jetzt)
+        shutil.copy2(ordner / "daten.csv", ziel / "posts-testkampagne.csv")
+        shutil.copy2(ordner / "bericht.md", ziel / "bericht-auto-poster.md")
+    shutil.copy2(cfg.videos / "upload_plan.csv", ziel / "upload_plan.csv")
+    print(f"Rohdaten von {len(zeilen)} Posts → {ziel}")
+    return 0
+
+
 def takt(cfg: konf.Config, args) -> int:
     """GitHub-Taktgeber: bleibt wach und postet pünktlich (siehe poster/takt.py)."""
     from . import takt as tk
@@ -370,6 +414,8 @@ def main(argv=None) -> int:
     sub.add_parser("ig-link", help="Plan B: Login-Link für Instagram ausgeben")
     sub.add_parser("ig-token", help="Plan B: Code aus der .env gegen einen 60-Tage-Token tauschen")
     sub.add_parser("geplante", help="geplante echte Reels posten (macht GitHub automatisch)")
+    p = sub.add_parser("rohdaten", help="alle Zahlen roh in einen Ordner legen (Wochenreport Marketing)")
+    p.add_argument("ziel")
     sub.add_parser("analyse", help="Wie laufen die Videos? Bericht nach analyse/bericht.md")
     p = sub.add_parser("takt", help="Taktgeber: stundenlang wach bleiben und pünktlich posten (macht GitHub)")
     p.add_argument("--minuten", type=int, default=240)
@@ -380,7 +426,7 @@ def main(argv=None) -> int:
 
     cfg = konf.laden()
     befehle = {"einlesen": einlesen, "plan": plan_zeigen, "pruefen": pruefen, "start": start, "stop": stop,
-               "status": status, "tick": tick, "ig-link": ig_link, "hub": hub_starten, "geplante": geplante, "takt": takt, "analyse": analyse, "hub-schluessel": hub_schluessel, "ig-token": ig_token, "test-insta": test_insta, "test-buffer": test_buffer}
+               "status": status, "tick": tick, "ig-link": ig_link, "hub": hub_starten, "geplante": geplante, "takt": takt, "analyse": analyse, "rohdaten": rohdaten, "hub-schluessel": hub_schluessel, "ig-token": ig_token, "test-insta": test_insta, "test-buffer": test_buffer}
     try:
         return befehle[args.befehl](cfg, args)
     except PosterFehler as exc:
