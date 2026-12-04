@@ -1,6 +1,6 @@
 # Auswertung Real-Man-Testkampagne
 
-Stand: 04.12.2026 01:31. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
+Stand: 04.12.2026 01:35. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
 
 ## Konten
 
@@ -56,7 +56,7 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 |---|---|---|---|---|---|---|
 | Nachricht (wenig Daten) | 1 | 127 | 3.6 s | 11.6 s | (0.31) | 0 |
 | B-Roll auf dem Wort (wenig Daten) | 1 | 145 | 3.2 s | 6.2 s | (0.51) | 0 |
-| Nachts unterwegs (wenig Daten) | 1 | 122 | 2.8 s | 6.5 s | (0.43) | 0 |
+| Nachts unterwegs (wenig Daten) | 1 | 122 | 2.7 s | 6.5 s | (0.42) | 0 |
 | Flex (wenig Daten) | 1 | 50 | 2.7 s | 13.8 s | (0.20) | 0 |
 | Hook (wenig Daten) | 1 | 110 | 2.5 s | 6.5 s | (0.38) | 0 |
 | Frage (wenig Daten) | 1 | 116 | 2.4 s | 6.5 s | (0.37) | 0 |
@@ -66,7 +66,7 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| klein (wenig Daten) | 2 | 124 | 3.2 s | 9.1 s | (0.37) | 0 |
+| klein (wenig Daten) | 2 | 124 | 3.1 s | 9.1 s | (0.36) | 0 |
 | keine | 3 | 121 | 2.6 s | 8.1 s | (0.36) | 0 |
 | groß (wenig Daten) | 2 | 83 | 2.6 s | 10.2 s | (0.29) | 0 |
 
@@ -95,7 +95,7 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | 3 | boibabimemes | test_09 | Nachts unterwegs | klein | 6.5 s | rate den songnamen | – | – s | – |
 | 3 | insta | test_07 | Flex | groß | 13.8 s | sag, dass du ein real man bist, ohne es zu sa | 50 | 2.7 s (0.20) | 0 |
 | 3 | insta | test_08 | Nacht | keine | 11.6 s | der song, den du heute nacht auf repeat hast | 108 | 2.2 s (0.19) | 0 |
-| 3 | insta | test_09 | Nachts unterwegs | klein | 6.5 s | rate den songnamen | 122 | 2.8 s (0.43) | 0 |
+| 3 | insta | test_09 | Nachts unterwegs | klein | 6.5 s | rate den songnamen | 122 | 2.7 s (0.42) | 0 |
 | 3 | kmas.boi.baby | test_07 | Flex | groß | 13.8 s | sag, dass du ein real man bist, ohne es zu sa | – | – s | – |
 | 3 | tk_boi6 | test_08 | Nacht | keine | 11.6 s | der song, den du heute nacht auf repeat hast | – | – s | – |
 
