@@ -1,67 +1,71 @@
 # Auswertung Real-Man-Testkampagne
 
-Stand: 05.12.2026 10:00. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
+Stand: 06.12.2026 10:00. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
 
 ## Konten
 
 | Konto | Posts | Ø Aufrufe | Ø Wiedergabe | (Anteil gesehen) | Likes gesamt |
 |---|---|---|---|---|---|
-| boibabimemes | 4 | 646 | 2.8 s | (0.35) | 25 |
-| insta | 11 | 115 | 2.7 s | (0.33) | 0 |
-| kmas.boi.baby | 4 | 0 | 3.5 s | (0.30) | 1 |
-| tk_boi6 | 4 | 0 | 5.3 s | (0.73) | 0 |
+| boibabimemes | 5 | 657 | 2.8 s | (0.32) | 39 |
+| insta | 14 | 112 | 2.7 s | (0.32) | 1 |
+| kmas.boi.baby | 5 | 14 | 3.1 s | (0.29) | 1 |
+| tk_boi6 | 5 | 0 | 4.3 s | (0.58) | 0 |
 
-- **kmas.boi.baby:** 3 Video(s) älter als 24 h mit **0 Aufrufen** – TikTok spielt das Konto gar nicht aus. Das liegt am Konto, nicht am Schnitt (siehe „Konto ohne Aufrufe“ unten).
-- **tk_boi6:** 3 Video(s) älter als 24 h mit **0 Aufrufen** – TikTok spielt das Konto gar nicht aus. Das liegt am Konto, nicht am Schnitt (siehe „Konto ohne Aufrufe“ unten).
+- **kmas.boi.baby:** 4 Video(s) älter als 24 h mit **0 Aufrufen** – TikTok spielt das Konto gar nicht aus. Das liegt am Konto, nicht am Schnitt (siehe „Konto ohne Aufrufe“ unten).
+- **tk_boi6:** 4 Video(s) älter als 24 h mit **0 Aufrufen** – TikTok spielt das Konto gar nicht aus. Das liegt am Konto, nicht am Schnitt (siehe „Konto ohne Aufrufe“ unten).
 
 ## Was funktioniert? (nur Posts mit Aufrufen)
 
-Grundlage: 15 Posts. Bei weniger als 3 Posts pro Gruppe ist das nur ein Hinweis, kein Ergebnis.
+Grundlage: 20 Posts. Bei weniger als 3 Posts pro Gruppe ist das nur ein Hinweis, kein Ergebnis.
 
 **Maßstab ist die Ø Wiedergabe in Sekunden**: Wie lange bleiben die Leute dran, egal wie lang das Video ist. Der **Anteil gesehen** (Wiedergabe ÷ Länge) steht nur zur Info daneben – er bevorzugt kurze Videos automatisch (wer nach 3 s wegwischt, hat von 6 s schon 50 %, von 12 s erst 25 % gesehen) und taugt deshalb nicht zum Vergleich verschieden langer Videos.
 
 Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufrufe verteilen.
 
-### TikTok (4 Posts)
+### TikTok (6 Posts)
 
 #### Konzept
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| B-Roll auf dem Wort (wenig Daten) | 1 | 643 | 3.2 s | 6.2 s | (0.52) | 9 |
-| Nachts unterwegs (wenig Daten) | 1 | 648 | 3.1 s | 6.5 s | (0.48) | 3 |
-| Loop (wenig Daten) | 1 | 650 | 2.6 s | 11.6 s | (0.22) | 7 |
-| Lifestyle (wenig Daten) | 1 | 641 | 2.4 s | 13.8 s | (0.17) | 6 |
+| B-Roll auf dem Wort (wenig Daten) | 1 | 645 | 3.2 s | 6.2 s | (0.51) | 9 |
+| Nachts unterwegs (wenig Daten) | 1 | 652 | 3.1 s | 6.5 s | (0.48) | 3 |
+| Loop (wenig Daten) | 1 | 653 | 2.6 s | 11.6 s | (0.23) | 7 |
+| Hook (wenig Daten) | 1 | 694 | 2.6 s | 13.8 s | (0.19) | 14 |
+| Lifestyle (wenig Daten) | 1 | 643 | 2.4 s | 13.8 s | (0.17) | 6 |
+| Action (wenig Daten) | 1 | 70 | 1.7 s | 6.5 s | (0.26) | 0 |
 
 #### Lyrics im Bild
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| keine (wenig Daten) | 1 | 643 | 3.2 s | 6.2 s | (0.52) | 9 |
-| klein (wenig Daten) | 1 | 648 | 3.1 s | 6.5 s | (0.48) | 3 |
-| groß (wenig Daten) | 2 | 646 | 2.5 s | 12.7 s | (0.20) | 6.5 |
+| keine (wenig Daten) | 2 | 670 | 2.9 s | 10.0 s | (0.35) | 11.5 |
+| groß (wenig Daten) | 2 | 648 | 2.5 s | 12.7 s | (0.20) | 6.5 |
+| klein (wenig Daten) | 2 | 361 | 2.4 s | 6.5 s | (0.37) | 1.5 |
 
 #### Länge
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| bis 8 s (wenig Daten) | 2 | 646 | 3.2 s | 6.3 s | (0.50) | 6 |
-| 8–12 s (wenig Daten) | 1 | 650 | 2.6 s | 11.6 s | (0.22) | 7 |
-| über 12 s (wenig Daten) | 1 | 641 | 2.4 s | 13.8 s | (0.17) | 6 |
+| bis 8 s | 3 | 456 | 2.7 s | 6.4 s | (0.42) | 4 |
+| 8–12 s (wenig Daten) | 1 | 653 | 2.6 s | 11.6 s | (0.23) | 7 |
+| über 12 s (wenig Daten) | 2 | 668 | 2.5 s | 13.8 s | (0.18) | 10 |
 
-### Instagram (11 Posts)
+### Instagram (14 Posts)
 
 #### Konzept
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
 | Nachricht (wenig Daten) | 1 | 127 | 3.6 s | 11.6 s | (0.31) | 0 |
+| Action (wenig Daten) | 1 | 158 | 3.4 s | 6.5 s | (0.52) | 1 |
 | B-Roll auf dem Wort (wenig Daten) | 1 | 146 | 3.2 s | 6.2 s | (0.51) | 0 |
+| Lyric-Video (wenig Daten) | 1 | 37 | 2.9 s | 11.6 s | (0.25) | 0 |
 | Nachts unterwegs (wenig Daten) | 1 | 136 | 2.9 s | 6.5 s | (0.44) | 0 |
 | Rückspulen (wenig Daten) | 1 | 111 | 2.9 s | 13.8 s | (0.21) | 0 |
-| Action (wenig Daten) | 1 | 141 | 2.8 s | 6.5 s | (0.42) | 0 |
+| Hook (wenig Daten) | 2 | 112 | 2.7 s | 10.2 s | (0.30) | 0 |
 | Flex (wenig Daten) | 1 | 51 | 2.7 s | 13.8 s | (0.20) | 0 |
-| Hook (wenig Daten) | 1 | 110 | 2.5 s | 6.5 s | (0.38) | 0 |
+| Performance (wenig Daten) | 1 | 130 | 2.4 s | 6.2 s | (0.39) | 0 |
 | Frage (wenig Daten) | 1 | 117 | 2.4 s | 6.5 s | (0.37) | 0 |
 | Farben (wenig Daten) | 1 | 116 | 2.2 s | 6.2 s | (0.36) | 0 |
 | Nacht (wenig Daten) | 1 | 108 | 2.2 s | 11.6 s | (0.19) | 0 |
@@ -71,45 +75,51 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| klein | 4 | 129 | 3.0 s | 9.6 s | (0.34) | 0 |
-| keine | 4 | 120 | 2.5 s | 7.6 s | (0.36) | 0 |
-| groß | 3 | 91 | 2.4 s | 10.6 s | (0.25) | 0 |
+| klein | 4 | 133 | 3.2 s | 9.6 s | (0.37) | 0.2 |
+| keine | 5 | 119 | 2.6 s | 8.9 s | (0.33) | 0 |
+| groß | 5 | 88 | 2.5 s | 9.9 s | (0.28) | 0 |
 
 #### Länge
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| über 12 s (wenig Daten) | 2 | 81 | 2.8 s | 13.8 s | (0.21) | 0 |
-| bis 8 s | 6 | 128 | 2.7 s | 6.4 s | (0.41) | 0 |
-| 8–12 s | 3 | 113 | 2.6 s | 11.6 s | (0.23) | 0 |
+| über 12 s | 3 | 92 | 2.9 s | 13.8 s | (0.21) | 0 |
+| bis 8 s | 7 | 130 | 2.7 s | 6.4 s | (0.42) | 0.1 |
+| 8–12 s | 4 | 94 | 2.7 s | 11.6 s | (0.23) | 0 |
 
 ## Alle Posts
 
 | Tag | Konto | Video | Konzept | Lyrics | Länge | Hook | Aufrufe | Ø Wiedergabe (Anteil) | Likes |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | boibabimemes | test_03 | Lifestyle | groß | 13.8 s | ja ich krieg was ich will ich häng mit dieben | 641 | 2.4 s (0.17) | 6 |
+| 1 | boibabimemes | test_03 | Lifestyle | groß | 13.8 s | ja ich krieg was ich will ich häng mit dieben | 643 | 2.4 s (0.17) | 6 |
 | 1 | insta | test_01 | Hook | keine | 6.5 s | shady hit mich up ich bin ein real man. | 110 | 2.5 s (0.38) | 0 |
 | 1 | kmas.boi.baby | test_01 | Hook | keine | 6.5 s | shady hit mich up ich bin ein real man. | 0 | 2.4 s (0.36) | 0 |
 | 1 | tk_boi6 | test_02 | Lyric-Video | klein | 6.2 s | POV: sie schreibt dir um 4 uhr nachts | 0 | 7.4 s (1.20) | 0 |
-| 2 | boibabimemes | test_06 | B-Roll auf dem Wort | keine | 6.2 s | flip mit mein g*** ich bin auf mein peak man. | 643 | 3.2 s (0.52) | 9 |
+| 2 | boibabimemes | test_06 | B-Roll auf dem Wort | keine | 6.2 s | flip mit mein g*** ich bin auf mein peak man. | 645 | 3.2 s (0.51) | 9 |
 | 2 | insta | test_04 | Nachricht | klein | 11.6 s | welche line ist die härteste? | 127 | 3.6 s (0.31) | 0 |
 | 2 | insta | test_05 | Frage | groß | 6.5 s | warte aufs ende | 117 | 2.4 s (0.37) | 0 |
 | 2 | insta | test_06 | B-Roll auf dem Wort | keine | 6.2 s | flip mit mein g*** ich bin auf mein peak man. | 146 | 3.2 s (0.51) | 0 |
 | 2 | kmas.boi.baby | test_04 | Nachricht | klein | 11.6 s | welche line ist die härteste? | 0 | 1.5 s (0.13) | 0 |
 | 2 | tk_boi6 | test_05 | Frage | groß | 6.5 s | warte aufs ende | 0 | 7.5 s (1.15) | 0 |
-| 3 | boibabimemes | test_09 | Nachts unterwegs | klein | 6.5 s | rate den songnamen | 648 | 3.1 s (0.48) | 3 |
+| 3 | boibabimemes | test_09 | Nachts unterwegs | klein | 6.5 s | rate den songnamen | 652 | 3.1 s (0.48) | 3 |
 | 3 | insta | test_07 | Flex | groß | 13.8 s | sag, dass du ein real man bist, ohne es zu sa | 51 | 2.7 s (0.20) | 0 |
 | 3 | insta | test_08 | Nacht | keine | 11.6 s | der song, den du heute nacht auf repeat hast | 108 | 2.2 s (0.19) | 0 |
 | 3 | insta | test_09 | Nachts unterwegs | klein | 6.5 s | rate den songnamen | 136 | 2.9 s (0.44) | 0 |
 | 3 | kmas.boi.baby | test_07 | Flex | groß | 13.8 s | sag, dass du ein real man bist, ohne es zu sa | 0 | 9.9 s (0.72) | 1 |
 | 3 | tk_boi6 | test_08 | Nacht | keine | 11.6 s | der song, den du heute nacht auf repeat hast | 0 | 6.5 s (0.56) | 0 |
-| 4 | boibabimemes | test_12 | Loop | groß | 11.6 s | zu fucked up ich fresse p*****. | 650 | 2.6 s (0.22) | 7 |
+| 4 | boibabimemes | test_12 | Loop | groß | 11.6 s | zu fucked up ich fresse p*****. | 653 | 2.6 s (0.23) | 7 |
 | 4 | insta | test_10 | Farben | keine | 6.2 s | wenn der beat einsetzt… | 116 | 2.2 s (0.36) | 0 |
 | 4 | insta | test_11 | Rückspulen | klein | 13.8 s | für die, die nie verfehlen | 111 | 2.9 s (0.21) | 0 |
 | 4 | insta | test_12 | Loop | groß | 11.6 s | zu fucked up ich fresse p*****. | 105 | 2.2 s (0.19) | 0 |
 | 4 | kmas.boi.baby | test_10 | Farben | keine | 6.2 s | wenn der beat einsetzt… | 0 | 0 s (0.00) | 0 |
 | 4 | tk_boi6 | test_11 | Rückspulen | klein | 13.8 s | für die, die nie verfehlen | 0 | 0 s (0.00) | 0 |
-| 5 | insta | test_13 | Action | klein | 6.5 s | POV: sie schreibt dir um 4 uhr nachts | 141 | 2.8 s (0.42) | 0 |
+| 5 | boibabimemes | test_15 | Hook | keine | 13.8 s | welche line ist die härteste? | 694 | 2.6 s (0.19) | 14 |
+| 5 | insta | test_13 | Action | klein | 6.5 s | POV: sie schreibt dir um 4 uhr nachts | 158 | 3.4 s (0.52) | 1 |
+| 5 | insta | test_14 | Performance | groß | 6.2 s | talk nicht mit ihr weil sie nennt mich fien m | 130 | 2.4 s (0.39) | 0 |
+| 5 | insta | test_15 | Hook | keine | 13.8 s | welche line ist die härteste? | 113 | 3.0 s (0.22) | 0 |
+| 5 | kmas.boi.baby | test_13 | Action | klein | 6.5 s | POV: sie schreibt dir um 4 uhr nachts | 70 | 1.7 s (0.26) | 0 |
+| 5 | tk_boi6 | test_14 | Performance | groß | 6.2 s | talk nicht mit ihr weil sie nennt mich fien m | 0 | 0 s (0.00) | 0 |
+| 6 | insta | test_16 | Lyric-Video | groß | 11.6 s | warte aufs ende | 37 | 2.9 s (0.25) | 0 |
 
 ## Konto ohne Aufrufe – was hilft
 
