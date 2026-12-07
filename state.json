@@ -245,8 +245,11 @@
   },
   "t07_insta_test_2": {
     "container_id": "18102821639552173",
-    "geaendert": "2026-12-07T12:00:24+00:00",
-    "status": "veroeffentlichen"
+    "fehler": null,
+    "geaendert": "2026-12-07T12:00:39+00:00",
+    "gepostet_um": "2026-12-07T13:00:39+01:00",
+    "media_id": "18133615942879075",
+    "status": "gepostet"
   },
   "t07_tiktok_acc1": {
     "buffer_id": "6b0f136d2ede42a85acc040f",
