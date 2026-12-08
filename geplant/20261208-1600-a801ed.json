@@ -5,7 +5,8 @@
   "quelle": "upload:20261201-182306_mv_v017_16x9_vorschau.mp4",
   "fingerabdruck": "304544e6e990a00ece4dfd8e05cc29314e6eeedc4543199e773394f6586332dc",
   "status": "wird_gepostet",
-  "versuche": 0,
+  "versuche": 1,
   "geplant_am": "2026-12-01T18:25:24+01:00",
-  "container_id": "18102927623552173"
+  "container_id": "18102927623552173",
+  "fehler": "Instagram: 400"
 }
