@@ -556,5 +556,11 @@
     "geaendert": "2026-12-09T18:00:58+00:00",
     "status": "eingeplant",
     "termin": "2026-12-19T18:00:00+01:00"
+  },
+  "t20_tiktok_acc1": {
+    "buffer_id": "6b1add7c848610c9069fd870",
+    "geaendert": "2026-12-10T17:12:28+00:00",
+    "status": "eingeplant",
+    "termin": "2026-12-20T18:00:00+01:00"
   }
 }
