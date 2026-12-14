@@ -1,70 +1,70 @@
 # Auswertung Real-Man-Testkampagne
 
-Stand: 13.12.2026 10:00. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
+Stand: 14.12.2026 10:00. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
 
 ## Konten
 
 | Konto | Posts | Ø Aufrufe | Ø Wiedergabe | (Anteil gesehen) | Likes gesamt |
 |---|---|---|---|---|---|
-| boibabimemes | 12 | 646 | 2.7 s | (0.31) | 96 |
-| insta | 35 | 113 | 2.9 s | (0.33) | 21 |
-| kmas.boi.baby | 12 | 112 | 1.4 s | (0.16) | 17 |
-| tk_boi6 | 12 | 104 | 1.3 s | (0.13) | 8 |
+| boibabimemes | 13 | 634 | 2.6 s | (0.30) | 97 |
+| insta | 38 | 111 | 2.8 s | (0.32) | 22 |
+| kmas.boi.baby | 13 | 120 | 2.5 s | (0.33) | 18 |
+| tk_boi6 | 13 | 107 | 1.4 s | (0.14) | 8 |
 
 ## Was funktioniert? (nur Posts mit Aufrufen)
 
-Grundlage: 60 Posts. Bei weniger als 3 Posts pro Gruppe ist das nur ein Hinweis, kein Ergebnis.
+Grundlage: 65 Posts. Bei weniger als 3 Posts pro Gruppe ist das nur ein Hinweis, kein Ergebnis.
 
 **Maßstab ist die Ø Wiedergabe in Sekunden**: Wie lange bleiben die Leute dran, egal wie lang das Video ist. Der **Anteil gesehen** (Wiedergabe ÷ Länge) steht nur zur Info daneben – er bevorzugt kurze Videos automatisch (wer nach 3 s wegwischt, hat von 6 s schon 50 %, von 12 s erst 25 % gesehen) und taugt deshalb nicht zum Vergleich verschieden langer Videos.
 
 Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufrufe verteilen.
 
-### TikTok (25 Posts)
+### TikTok (28 Posts)
 
 #### Konzept
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| Farben (wenig Daten) | 1 | 649 | 3.0 s | 11.6 s | (0.26) | 9 |
-| Nacht (wenig Daten) | 2 | 336 | 2.9 s | 8.9 s | (0.32) | 4 |
+| Nachts unterwegs | 3 | 432 | 7.1 s | 8.9 s | (1.02) | 2 |
+| Nacht (wenig Daten) | 2 | 388 | 2.8 s | 8.9 s | (0.31) | 4 |
 | B-Roll auf dem Wort (wenig Daten) | 2 | 424 | 2.6 s | 6.2 s | (0.42) | 6 |
-| Nachts unterwegs (wenig Daten) | 2 | 540 | 2.6 s | 10.2 s | (0.30) | 2.5 |
-| Frage (wenig Daten) | 2 | 410 | 2.6 s | 10.2 s | (0.29) | 5 |
-| Nachricht (wenig Daten) | 2 | 481 | 2.5 s | 8.9 s | (0.32) | 6.5 |
-| Hook (wenig Daten) | 2 | 468 | 2.4 s | 10.2 s | (0.25) | 8.5 |
+| Frage (wenig Daten) | 2 | 412 | 2.6 s | 10.2 s | (0.29) | 5.5 |
+| Nachricht (wenig Daten) | 2 | 482 | 2.5 s | 8.9 s | (0.32) | 6.5 |
 | Performance (wenig Daten) | 1 | 208 | 2.4 s | 11.6 s | (0.20) | 3 |
-| Action (wenig Daten) | 2 | 374 | 2.3 s | 10.2 s | (0.24) | 5.5 |
+| Rückspulen (wenig Daten) | 2 | 281 | 2.4 s | 10.2 s | (0.25) | 1 |
+| Farben (wenig Daten) | 2 | 332 | 2.3 s | 8.9 s | (0.26) | 4.5 |
+| Hook (wenig Daten) | 2 | 473 | 2.2 s | 10.2 s | (0.24) | 8.5 |
+| Flex (wenig Daten) | 2 | 450 | 2.2 s | 10.2 s | (0.23) | 2.5 |
 | Lyric-Video (wenig Daten) | 2 | 442 | 2.2 s | 8.9 s | (0.26) | 3.5 |
+| Action (wenig Daten) | 2 | 374 | 2.2 s | 10.2 s | (0.21) | 5.5 |
 | Loop (wenig Daten) | 2 | 432 | 2.1 s | 8.9 s | (0.26) | 5 |
-| Rückspulen (wenig Daten) | 1 | 202 | 1.9 s | 6.5 s | (0.30) | 2 |
-| Flex (wenig Daten) | 2 | 388 | 1.9 s | 10.2 s | (0.21) | 2.5 |
 | Lifestyle (wenig Daten) | 2 | 353 | 1.8 s | 13.8 s | (0.13) | 3.5 |
 
 #### Lyrics im Bild
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| keine | 8 | 424 | 2.5 s | 10.4 s | (0.27) | 6.4 |
-| klein | 8 | 380 | 2.4 s | 8.9 s | (0.29) | 3.9 |
-| groß | 9 | 435 | 2.2 s | 9.8 s | (0.25) | 4.1 |
+| keine | 9 | 416 | 4.1 s | 10.0 s | (0.52) | 5.9 |
+| groß | 10 | 428 | 2.3 s | 10.2 s | (0.24) | 3.7 |
+| klein | 9 | 351 | 2.2 s | 8.6 s | (0.28) | 3.4 |
 
 #### Länge
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| 8–12 s | 6 | 410 | 2.7 s | 11.6 s | (0.24) | 5.8 |
-| über 12 s | 7 | 409 | 2.4 s | 13.8 s | (0.17) | 5.6 |
-| bis 8 s | 12 | 419 | 2.2 s | 6.3 s | (0.34) | 3.8 |
+| bis 8 s | 14 | 376 | 3.1 s | 6.3 s | (0.48) | 3.4 |
+| 8–12 s | 6 | 428 | 2.7 s | 11.6 s | (0.23) | 5.8 |
+| über 12 s | 8 | 419 | 2.5 s | 13.8 s | (0.18) | 4.9 |
 
-### Instagram (35 Posts)
+### Instagram (37 Posts)
 
 #### Konzept
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| Nachts unterwegs | 3 | 118 | 3.4 s | 8.9 s | (0.40) | 0.7 |
+| Nachts unterwegs | 3 | 123 | 3.4 s | 8.9 s | (0.40) | 0.7 |
 | B-Roll auf dem Wort | 3 | 137 | 3.4 s | 8.0 s | (0.43) | 0.3 |
-| Frage | 3 | 122 | 3.2 s | 8.9 s | (0.40) | 1.7 |
+| Frage | 3 | 122 | 3.2 s | 8.9 s | (0.40) | 2 |
 | Action (wenig Daten) | 2 | 126 | 3.1 s | 10.2 s | (0.36) | 1 |
 | Lifestyle (wenig Daten) | 2 | 128 | 3.0 s | 10.2 s | (0.32) | 1 |
 | Nachricht | 3 | 82 | 3.0 s | 9.8 s | (0.31) | 0.3 |
@@ -72,26 +72,26 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | Performance (wenig Daten) | 2 | 136 | 2.8 s | 8.9 s | (0.33) | 1 |
 | Loop (wenig Daten) | 2 | 119 | 2.7 s | 8.9 s | (0.35) | 1 |
 | Hook | 3 | 96 | 2.7 s | 8.9 s | (0.33) | 0 |
-| Rückspulen (wenig Daten) | 2 | 112 | 2.6 s | 10.2 s | (0.28) | 0 |
-| Farben (wenig Daten) | 2 | 122 | 2.6 s | 8.9 s | (0.30) | 1 |
 | Lyric-Video (wenig Daten) | 2 | 86 | 2.5 s | 8.9 s | (0.29) | 0 |
+| Rückspulen | 3 | 108 | 2.4 s | 11.4 s | (0.23) | 0 |
+| Farben | 3 | 133 | 2.4 s | 8.0 s | (0.31) | 0.7 |
 | Flex | 3 | 91 | 2.1 s | 11.4 s | (0.20) | 0 |
 
 #### Lyrics im Bild
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| klein | 11 | 122 | 3.2 s | 9.8 s | (0.36) | 0.6 |
-| keine | 13 | 120 | 2.8 s | 9.3 s | (0.34) | 0.8 |
-| groß | 11 | 96 | 2.6 s | 9.1 s | (0.30) | 0.3 |
+| klein | 12 | 125 | 3.1 s | 9.5 s | (0.36) | 0.6 |
+| keine | 13 | 121 | 2.8 s | 9.3 s | (0.34) | 0.9 |
+| groß | 12 | 96 | 2.5 s | 9.5 s | (0.29) | 0.2 |
 
 #### Länge
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| über 12 s | 8 | 109 | 3.1 s | 13.8 s | (0.23) | 0.5 |
 | 8–12 s | 9 | 105 | 3.1 s | 11.6 s | (0.27) | 0.9 |
-| bis 8 s | 18 | 119 | 2.6 s | 6.4 s | (0.42) | 0.5 |
+| über 12 s | 9 | 108 | 3.0 s | 13.8 s | (0.22) | 0.4 |
+| bis 8 s | 19 | 122 | 2.6 s | 6.4 s | (0.41) | 0.5 |
 
 ## Alle Posts
 
@@ -119,13 +119,13 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | 4 | insta | test_12 | Loop | groß | 11.6 s | zu fucked up ich fresse p*****. | 105 | 2.2 s (0.19) | 0 |
 | 4 | kmas.boi.baby | test_10 | Farben | keine | 6.2 s | wenn der beat einsetzt… | 0 | 0 s (0.00) | 0 |
 | 4 | tk_boi6 | test_11 | Rückspulen | klein | 13.8 s | für die, die nie verfehlen | 0 | 0 s (0.00) | 0 |
-| 5 | boibabimemes | test_15 | Hook | keine | 13.8 s | welche line ist die härteste? | 724 | 3.0 s (0.22) | 17 |
+| 5 | boibabimemes | test_15 | Hook | keine | 13.8 s | welche line ist die härteste? | 733 | 2.7 s (0.19) | 17 |
 | 5 | insta | test_13 | Action | klein | 6.5 s | POV: sie schreibt dir um 4 uhr nachts | 158 | 3.4 s (0.52) | 2 |
 | 5 | insta | test_14 | Performance | groß | 6.2 s | talk nicht mit ihr weil sie nennt mich fien m | 130 | 2.4 s (0.39) | 0 |
 | 5 | insta | test_15 | Hook | keine | 13.8 s | welche line ist die härteste? | 115 | 2.9 s (0.21) | 0 |
-| 5 | kmas.boi.baby | test_13 | Action | klein | 6.5 s | POV: sie schreibt dir um 4 uhr nachts | 70 | 1.7 s (0.26) | 1 |
+| 5 | kmas.boi.baby | test_13 | Action | klein | 6.5 s | POV: sie schreibt dir um 4 uhr nachts | 70 | 1.4 s (0.21) | 1 |
 | 5 | tk_boi6 | test_14 | Performance | groß | 6.2 s | talk nicht mit ihr weil sie nennt mich fien m | 0 | 0 s (0.00) | 0 |
-| 6 | boibabimemes | test_18 | Nachricht | klein | 6.2 s | sag, dass du ein real man bist, ohne es zu sa | 686 | 2.7 s (0.44) | 9 |
+| 6 | boibabimemes | test_18 | Nachricht | klein | 6.2 s | sag, dass du ein real man bist, ohne es zu sa | 687 | 2.7 s (0.44) | 9 |
 | 6 | insta | test_16 | Lyric-Video | groß | 11.6 s | warte aufs ende | 63 | 2.9 s (0.25) | 0 |
 | 6 | insta | test_17 | Lifestyle | keine | 6.5 s | bb simons bitch ich will nh b*** man. | 115 | 2.5 s (0.38) | 0 |
 | 6 | insta | test_18 | Nachricht | klein | 6.2 s | sag, dass du ein real man bist, ohne es zu sa | 111 | 2.2 s (0.36) | 0 |
@@ -155,16 +155,22 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | 10 | insta | test_30 | Lyric-Video | groß | 6.2 s | der song, den du heute nacht auf repeat hast | 109 | 2.0 s (0.33) | 0 |
 | 10 | kmas.boi.baby | test_28 | Performance | keine | 11.6 s | das nh 90 bauhjahr milf. | 208 | 2.4 s (0.20) | 3 |
 | 10 | tk_boi6 | test_29 | Hook | klein | 6.5 s | sag, dass du ein real man bist, ohne es zu sa | 213 | 1.8 s (0.28) | 0 |
-| 11 | boibabimemes | test_33 | Frage | keine | 6.5 s | für die, die nie verfehlen | 624 | 2.5 s (0.39) | 7 |
+| 11 | boibabimemes | test_33 | Frage | keine | 6.5 s | für die, die nie verfehlen | 627 | 2.5 s (0.39) | 8 |
 | 11 | insta | test_31 | Lifestyle | klein | 13.8 s | rate den songnamen | 142 | 3.6 s (0.26) | 2 |
 | 11 | insta | test_32 | Nachricht | groß | 11.6 s | wenn der beat einsetzt… | 8 | 3.1 s (0.27) | 1 |
-| 11 | insta | test_33 | Frage | keine | 6.5 s | für die, die nie verfehlen | 124 | 3.8 s (0.58) | 5 |
+| 11 | insta | test_33 | Frage | keine | 6.5 s | für die, die nie verfehlen | 124 | 3.8 s (0.58) | 6 |
 | 11 | kmas.boi.baby | test_31 | Lifestyle | klein | 13.8 s | rate den songnamen | 61 | 1.4 s (0.10) | 0 |
 | 11 | tk_boi6 | test_32 | Nachricht | groß | 11.6 s | wenn der beat einsetzt… | 276 | 2.3 s (0.20) | 4 |
-| 12 | boibabimemes | test_36 | Nacht | klein | 11.6 s | zu fucked up ich fresse p*****. | 465 | 3.8 s (0.33) | 6 |
+| 12 | boibabimemes | test_36 | Nacht | klein | 11.6 s | zu fucked up ich fresse p*****. | 571 | 3.6 s (0.31) | 6 |
 | 12 | insta | test_34 | B-Roll auf dem Wort | groß | 6.2 s | talk nicht mit ihr weil sie nennt mich fien m | 116 | 2.1 s (0.35) | 0 |
 | 12 | insta | test_35 | Flex | keine | 13.8 s | POV: sie schreibt dir um 4 uhr nachts | 107 | 1.9 s (0.14) | 0 |
 | 12 | insta | test_36 | Nacht | klein | 11.6 s | zu fucked up ich fresse p*****. | 121 | 3.1 s (0.27) | 2 |
 | 12 | kmas.boi.baby | test_34 | B-Roll auf dem Wort | groß | 6.2 s | talk nicht mit ihr weil sie nennt mich fien m | 198 | 2.3 s (0.37) | 1 |
-| 12 | tk_boi6 | test_35 | Flex | keine | 13.8 s | POV: sie schreibt dir um 4 uhr nachts | 140 | 2.0 s (0.15) | 0 |
-| 13 | insta | test_37 | Nachts unterwegs | keine | 6.5 s | welche line ist die härteste? | 91 | 2.8 s (0.43) | 0 |
+| 12 | tk_boi6 | test_35 | Flex | keine | 13.8 s | POV: sie schreibt dir um 4 uhr nachts | 264 | 2.7 s (0.19) | 0 |
+| 13 | boibabimemes | test_39 | Rückspulen | groß | 13.8 s | ich trage zu viel eis muss ich erfrieren. | 360 | 2.8 s (0.20) | 0 |
+| 13 | insta | test_37 | Nachts unterwegs | keine | 6.5 s | welche line ist die härteste? | 107 | 2.8 s (0.42) | 0 |
+| 13 | insta | test_38 | Farben | klein | 6.2 s | warte aufs ende | 156 | 2.0 s (0.32) | 0 |
+| 13 | insta | test_39 | Rückspulen | groß | 13.8 s | ich trage zu viel eis muss ich erfrieren. | 100 | 2.0 s (0.14) | 0 |
+| 13 | kmas.boi.baby | test_37 | Nachts unterwegs | keine | 6.5 s | welche line ist die härteste? | 218 | 15.9 s (2.45) | 1 |
+| 13 | tk_boi6 | test_38 | Farben | klein | 6.2 s | warte aufs ende | 16 | 1.5 s (0.25) | 0 |
+| 14 | insta | test_40 | Loop | klein | 11.6 s | sag, dass du ein real man bist, ohne es zu sa | 0 | 0.0 s (0.00) | 0 |
