@@ -1,12 +1,12 @@
 # Auswertung Real-Man-Testkampagne
 
-Stand: 26.12.2026 10:00. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
+Stand: 27.12.2026 10:00. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
 
 ## Konten
 
 | Konto | Posts | Ø Aufrufe | Ø Wiedergabe | (Anteil gesehen) | Likes gesamt |
 |---|---|---|---|---|---|
-| boibabimemes | 21 | 621 | 2.5 s | (0.29) | 152 |
+| boibabimemes | 21 | 622 | 2.5 s | (0.28) | 152 |
 | insta | 61 | 104 | 2.8 s | (0.33) | 29 |
 | kmas.boi.baby | 21 | 153 | 2.2 s | (0.29) | 31 |
 | tk_boi6 | 21 | 150 | 1.4 s | (0.17) | 19 |
@@ -25,26 +25,26 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| Nachts unterwegs | 4 | 522 | 5.5 s | 10.2 s | (0.75) | 6.8 |
-| Nachricht | 4 | 331 | 2.3 s | 8.9 s | (0.29) | 5.5 |
+| Nachts unterwegs | 4 | 522 | 5.5 s | 10.2 s | (0.74) | 6.8 |
 | B-Roll auf dem Wort | 5 | 262 | 2.3 s | 8.4 s | (0.31) | 3.8 |
 | Hook | 4 | 456 | 2.3 s | 10.2 s | (0.26) | 6 |
 | Farben | 4 | 255 | 2.2 s | 8.9 s | (0.28) | 2.8 |
-| Loop | 4 | 469 | 2.1 s | 8.9 s | (0.25) | 3.2 |
+| Nachricht | 4 | 331 | 2.2 s | 8.9 s | (0.28) | 5.5 |
+| Loop | 4 | 470 | 2.1 s | 8.9 s | (0.25) | 3.2 |
 | Action | 4 | 306 | 1.9 s | 10.2 s | (0.20) | 3.2 |
 | Frage | 5 | 235 | 1.8 s | 9.4 s | (0.21) | 3.2 |
-| Nacht | 4 | 258 | 1.7 s | 8.9 s | (0.22) | 2.2 |
+| Nacht | 4 | 258 | 1.7 s | 8.9 s | (0.21) | 2.2 |
 | Performance | 4 | 293 | 1.7 s | 8.9 s | (0.18) | 2.8 |
 | Lifestyle | 5 | 241 | 1.7 s | 10.9 s | (0.17) | 2 |
 | Rückspulen | 4 | 264 | 1.7 s | 10.2 s | (0.21) | 2.5 |
-| Flex | 5 | 375 | 1.5 s | 10.9 s | (0.16) | 1.8 |
+| Flex | 5 | 375 | 1.5 s | 10.9 s | (0.15) | 1.8 |
 | Lyric-Video | 5 | 246 | 1.4 s | 8.4 s | (0.18) | 1.6 |
 
 #### Lyrics im Bild
 
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
-| keine | 20 | 322 | 2.7 s | 9.5 s | (0.35) | 4.6 |
+| keine | 20 | 322 | 2.7 s | 9.5 s | (0.34) | 4.6 |
 | groß | 21 | 327 | 1.9 s | 9.7 s | (0.21) | 3.0 |
 | klein | 20 | 305 | 1.8 s | 9.3 s | (0.22) | 2.3 |
 
@@ -189,15 +189,15 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | 16 | insta | test_46 | Nachricht | keine | 6.2 s | POV: sie schreibt dir um 4 uhr nachts | 139 | 3.3 s (0.53) | 0 |
 | 16 | insta | test_47 | Frage | klein | 13.8 s | ja ich krieg was ich will ich häng mit dieben | 114 | 3.0 s (0.22) | 1 |
 | 16 | insta | test_48 | B-Roll auf dem Wort | groß | 11.6 s | welche line ist die härteste? | 19 | 2.9 s (0.25) | 0 |
-| 16 | kmas.boi.baby | test_46 | Nachricht | keine | 6.2 s | POV: sie schreibt dir um 4 uhr nachts | 59 | 2.3 s (0.38) | 3 |
-| 16 | tk_boi6 | test_47 | Frage | klein | 13.8 s | ja ich krieg was ich will ich häng mit dieben | 76 | 2.0 s (0.15) | 1 |
-| 17 | boibabimemes | test_51 | Nachts unterwegs | keine | 13.8 s | sag, dass du ein real man bist, ohne es zu sa | 774 | 2.8 s (0.21) | 19 |
+| 16 | kmas.boi.baby | test_46 | Nachricht | keine | 6.2 s | POV: sie schreibt dir um 4 uhr nachts | 59 | 2.0 s (0.32) | 3 |
+| 16 | tk_boi6 | test_47 | Frage | klein | 13.8 s | ja ich krieg was ich will ich häng mit dieben | 76 | 1.9 s (0.14) | 1 |
+| 17 | boibabimemes | test_51 | Nachts unterwegs | keine | 13.8 s | sag, dass du ein real man bist, ohne es zu sa | 774 | 2.6 s (0.19) | 19 |
 | 17 | insta | test_49 | Flex | klein | 6.5 s | warte aufs ende | 50 | 2.0 s (0.30) | 0 |
 | 17 | insta | test_50 | Nacht | groß | 6.2 s | flip mit mein g*** ich bin auf mein peak man. | 116 | 2.6 s (0.42) | 0 |
 | 17 | insta | test_51 | Nachts unterwegs | keine | 13.8 s | sag, dass du ein real man bist, ohne es zu sa | 109 | 3.4 s (0.24) | 0 |
-| 17 | kmas.boi.baby | test_49 | Flex | klein | 6.5 s | warte aufs ende | 241 | 1.4 s (0.22) | 0 |
-| 17 | tk_boi6 | test_50 | Nacht | groß | 6.2 s | flip mit mein g*** ich bin auf mein peak man. | 246 | 1.9 s (0.31) | 0 |
-| 18 | boibabimemes | test_54 | Loop | klein | 6.2 s | wenn der beat einsetzt… | 763 | 2.2 s (0.35) | 3 |
+| 17 | kmas.boi.baby | test_49 | Flex | klein | 6.5 s | warte aufs ende | 241 | 1.3 s (0.20) | 0 |
+| 17 | tk_boi6 | test_50 | Nacht | groß | 6.2 s | flip mit mein g*** ich bin auf mein peak man. | 246 | 1.9 s (0.30) | 0 |
+| 18 | boibabimemes | test_54 | Loop | klein | 6.2 s | wenn der beat einsetzt… | 766 | 2.2 s (0.35) | 3 |
 | 18 | insta | test_52 | Farben | groß | 11.6 s | der song, den du heute nacht auf repeat hast | 117 | 2.9 s (0.25) | 2 |
 | 18 | insta | test_53 | Rückspulen | keine | 6.5 s | rate den songnamen | 43 | 3.4 s (0.52) | 0 |
 | 18 | insta | test_54 | Loop | klein | 6.2 s | wenn der beat einsetzt… | 114 | 2.2 s (0.35) | 0 |
