@@ -1,6 +1,6 @@
 # Auswertung Real-Man-Testkampagne
 
-Stand: 30.12.2026 10:00. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
+Stand: 31.12.2026 10:00. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
 
 ## Konten
 
@@ -26,7 +26,7 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | | Posts | Ø Aufrufe | Ø Wiedergabe | Ø Länge | (Anteil gesehen) | Ø Likes |
 |---|---|---|---|---|---|---|
 | Nachts unterwegs | 4 | 522 | 5.5 s | 10.2 s | (0.74) | 7 |
-| B-Roll auf dem Wort | 5 | 262 | 2.3 s | 8.4 s | (0.31) | 3.8 |
+| B-Roll auf dem Wort | 5 | 262 | 2.2 s | 8.4 s | (0.30) | 3.8 |
 | Hook | 4 | 456 | 2.2 s | 10.2 s | (0.26) | 6 |
 | Farben | 4 | 256 | 2.2 s | 8.9 s | (0.28) | 2.8 |
 | Nachricht | 4 | 331 | 2.2 s | 8.9 s | (0.27) | 5.5 |
@@ -37,8 +37,8 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | Performance | 4 | 293 | 1.7 s | 8.9 s | (0.18) | 2.8 |
 | Lifestyle | 5 | 241 | 1.7 s | 10.9 s | (0.17) | 2 |
 | Rückspulen | 4 | 264 | 1.6 s | 10.2 s | (0.20) | 2.5 |
-| Flex | 5 | 375 | 1.5 s | 10.9 s | (0.15) | 1.8 |
 | Lyric-Video | 5 | 246 | 1.4 s | 8.4 s | (0.18) | 1.6 |
+| Flex | 5 | 375 | 1.4 s | 10.9 s | (0.15) | 1.8 |
 
 #### Lyrics im Bild
 
@@ -46,7 +46,7 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 |---|---|---|---|---|---|---|
 | keine | 20 | 322 | 2.7 s | 9.5 s | (0.34) | 4.7 |
 | groß | 21 | 327 | 1.9 s | 9.7 s | (0.21) | 3.0 |
-| klein | 20 | 305 | 1.8 s | 9.3 s | (0.22) | 2.4 |
+| klein | 20 | 306 | 1.8 s | 9.3 s | (0.22) | 2.4 |
 
 #### Länge
 
@@ -54,7 +54,7 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 |---|---|---|---|---|---|---|
 | bis 8 s | 31 | 312 | 2.2 s | 6.3 s | (0.35) | 2.7 |
 | 8–12 s | 14 | 283 | 2.1 s | 11.6 s | (0.18) | 3.8 |
-| über 12 s | 16 | 362 | 1.9 s | 13.8 s | (0.14) | 4.2 |
+| über 12 s | 16 | 363 | 1.9 s | 13.8 s | (0.14) | 4.2 |
 
 ### Instagram (61 Posts)
 
@@ -119,7 +119,7 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | 4 | insta | test_12 | Loop | groß | 11.6 s | zu fucked up ich fresse p*****. | 105 | 2.2 s (0.19) | 0 |
 | 4 | kmas.boi.baby | test_10 | Farben | keine | 6.2 s | wenn der beat einsetzt… | 2 | 2.7 s (0.43) | 0 |
 | 4 | tk_boi6 | test_11 | Rückspulen | klein | 13.8 s | für die, die nie verfehlen | 2 | 0 s (0.00) | 0 |
-| 5 | boibabimemes | test_15 | Hook | keine | 13.8 s | welche line ist die härteste? | 763 | 2.6 s (0.19) | 17 |
+| 5 | boibabimemes | test_15 | Hook | keine | 13.8 s | welche line ist die härteste? | 764 | 2.6 s (0.19) | 17 |
 | 5 | insta | test_13 | Action | klein | 6.5 s | POV: sie schreibt dir um 4 uhr nachts | 158 | 3.4 s (0.52) | 2 |
 | 5 | insta | test_14 | Performance | groß | 6.2 s | talk nicht mit ihr weil sie nennt mich fien m | 130 | 2.4 s (0.39) | 0 |
 | 5 | insta | test_15 | Hook | keine | 13.8 s | welche line ist die härteste? | 115 | 2.9 s (0.21) | 0 |
@@ -197,7 +197,7 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | 17 | insta | test_51 | Nachts unterwegs | keine | 13.8 s | sag, dass du ein real man bist, ohne es zu sa | 109 | 3.4 s (0.24) | 0 |
 | 17 | kmas.boi.baby | test_49 | Flex | klein | 6.5 s | warte aufs ende | 242 | 1.3 s (0.20) | 0 |
 | 17 | tk_boi6 | test_50 | Nacht | groß | 6.2 s | flip mit mein g*** ich bin auf mein peak man. | 246 | 1.9 s (0.30) | 0 |
-| 18 | boibabimemes | test_54 | Loop | klein | 6.2 s | wenn der beat einsetzt… | 767 | 2.1 s (0.34) | 4 |
+| 18 | boibabimemes | test_54 | Loop | klein | 6.2 s | wenn der beat einsetzt… | 769 | 2.1 s (0.35) | 4 |
 | 18 | insta | test_52 | Farben | groß | 11.6 s | der song, den du heute nacht auf repeat hast | 117 | 2.9 s (0.25) | 2 |
 | 18 | insta | test_53 | Rückspulen | keine | 6.5 s | rate den songnamen | 43 | 3.4 s (0.52) | 0 |
 | 18 | insta | test_54 | Loop | klein | 6.2 s | wenn der beat einsetzt… | 114 | 2.2 s (0.35) | 0 |
@@ -207,7 +207,7 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | 19 | insta | test_55 | Action | keine | 13.8 s | für die, die nie verfehlen | 118 | 5.5 s (0.40) | 3 |
 | 19 | insta | test_56 | Performance | klein | 11.6 s | zu fucked up ich fresse p*****. | 120 | 3.6 s (0.31) | 0 |
 | 19 | insta | test_57 | Hook | groß | 6.5 s | POV: sie schreibt dir um 4 uhr nachts | 129 | 2.8 s (0.43) | 0 |
-| 19 | kmas.boi.baby | test_55 | Action | keine | 13.8 s | für die, die nie verfehlen | 239 | 1.6 s (0.12) | 0 |
+| 19 | kmas.boi.baby | test_55 | Action | keine | 13.8 s | für die, die nie verfehlen | 241 | 1.6 s (0.12) | 0 |
 | 19 | tk_boi6 | test_56 | Performance | klein | 11.6 s | zu fucked up ich fresse p*****. | 268 | 2.3 s (0.20) | 2 |
 | 20 | boibabimemes | test_60 | Nachricht | keine | 11.6 s | warte aufs ende | 289 | 2.4 s (0.20) | 5 |
 | 20 | insta | test_58 | Lyric-Video | klein | 6.2 s | talk nicht mit ihr weil sie nennt mich fien m | 136 | 2.7 s (0.43) | 0 |
@@ -215,9 +215,9 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | 20 | insta | test_60 | Nachricht | keine | 11.6 s | warte aufs ende | 121 | 2.3 s (0.20) | 0 |
 | 20 | kmas.boi.baby | test_58 | Lyric-Video | klein | 6.2 s | talk nicht mit ihr weil sie nennt mich fien m | 257 | 1.8 s (0.29) | 1 |
 | 20 | tk_boi6 | test_59 | Lifestyle | groß | 13.8 s | welche line ist die härteste? | 250 | 2.1 s (0.16) | 0 |
-| 21 | boibabimemes | test_63 | Flex | klein | 13.8 s | der song, den du heute nacht auf repeat hast | 720 | 2.0 s (0.15) | 2 |
+| 21 | boibabimemes | test_63 | Flex | klein | 13.8 s | der song, den du heute nacht auf repeat hast | 720 | 1.9 s (0.14) | 2 |
 | 21 | insta | test_61 | Frage | groß | 6.5 s | bb simons bitch ich will nh b*** man. | 139 | 3.0 s (0.46) | 0 |
 | 21 | insta | test_62 | B-Roll auf dem Wort | keine | 6.2 s | sag, dass du ein real man bist, ohne es zu sa | 124 | 2.9 s (0.47) | 0 |
 | 21 | insta | test_63 | Flex | klein | 13.8 s | der song, den du heute nacht auf repeat hast | 25 | 1.6 s (0.11) | 0 |
-| 21 | kmas.boi.baby | test_61 | Frage | groß | 6.5 s | bb simons bitch ich will nh b*** man. | 257 | 2.1 s (0.32) | 4 |
-| 21 | tk_boi6 | test_62 | B-Roll auf dem Wort | keine | 6.2 s | sag, dass du ein real man bist, ohne es zu sa | 233 | 2.5 s (0.40) | 0 |
+| 21 | kmas.boi.baby | test_61 | Frage | groß | 6.5 s | bb simons bitch ich will nh b*** man. | 257 | 2.0 s (0.31) | 4 |
+| 21 | tk_boi6 | test_62 | B-Roll auf dem Wort | keine | 6.2 s | sag, dass du ein real man bist, ohne es zu sa | 233 | 2.3 s (0.37) | 0 |
