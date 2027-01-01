@@ -1,6 +1,6 @@
 # Auswertung Real-Man-Testkampagne
 
-Stand: 31.12.2026 10:00. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
+Stand: 01.01.2027 10:00. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
 
 ## Konten
 
@@ -27,7 +27,7 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 |---|---|---|---|---|---|---|
 | Nachts unterwegs | 4 | 522 | 5.5 s | 10.2 s | (0.74) | 7 |
 | B-Roll auf dem Wort | 5 | 262 | 2.2 s | 8.4 s | (0.30) | 3.8 |
-| Hook | 4 | 456 | 2.2 s | 10.2 s | (0.26) | 6 |
+| Hook | 4 | 457 | 2.2 s | 10.2 s | (0.26) | 6 |
 | Farben | 4 | 256 | 2.2 s | 8.9 s | (0.28) | 2.8 |
 | Nachricht | 4 | 331 | 2.2 s | 8.9 s | (0.27) | 5.5 |
 | Loop | 4 | 470 | 2.1 s | 8.9 s | (0.25) | 3.5 |
@@ -119,7 +119,7 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | 4 | insta | test_12 | Loop | groß | 11.6 s | zu fucked up ich fresse p*****. | 105 | 2.2 s (0.19) | 0 |
 | 4 | kmas.boi.baby | test_10 | Farben | keine | 6.2 s | wenn der beat einsetzt… | 2 | 2.7 s (0.43) | 0 |
 | 4 | tk_boi6 | test_11 | Rückspulen | klein | 13.8 s | für die, die nie verfehlen | 2 | 0 s (0.00) | 0 |
-| 5 | boibabimemes | test_15 | Hook | keine | 13.8 s | welche line ist die härteste? | 764 | 2.6 s (0.19) | 17 |
+| 5 | boibabimemes | test_15 | Hook | keine | 13.8 s | welche line ist die härteste? | 766 | 2.6 s (0.19) | 17 |
 | 5 | insta | test_13 | Action | klein | 6.5 s | POV: sie schreibt dir um 4 uhr nachts | 158 | 3.4 s (0.52) | 2 |
 | 5 | insta | test_14 | Performance | groß | 6.2 s | talk nicht mit ihr weil sie nennt mich fien m | 130 | 2.4 s (0.39) | 0 |
 | 5 | insta | test_15 | Hook | keine | 13.8 s | welche line ist die härteste? | 115 | 2.9 s (0.21) | 0 |
@@ -137,7 +137,7 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | 7 | insta | test_21 | Flex | groß | 6.5 s | wenn der beat einsetzt… | 115 | 1.6 s (0.25) | 0 |
 | 7 | kmas.boi.baby | test_19 | Frage | keine | 13.8 s | der song, den du heute nacht auf repeat hast | 199 | 2.2 s (0.16) | 3 |
 | 7 | tk_boi6 | test_20 | B-Roll auf dem Wort | klein | 11.6 s | rate den songnamen | 3 | 0.6 s (0.05) | 1 |
-| 8 | boibabimemes | test_24 | Farben | keine | 11.6 s | POV: sie schreibt dir um 4 uhr nachts | 657 | 2.7 s (0.23) | 9 |
+| 8 | boibabimemes | test_24 | Farben | keine | 11.6 s | POV: sie schreibt dir um 4 uhr nachts | 657 | 2.6 s (0.23) | 9 |
 | 8 | insta | test_22 | Nacht | klein | 6.2 s | für die, die nie verfehlen | 136 | 3.5 s (0.57) | 0 |
 | 8 | insta | test_23 | Nachts unterwegs | groß | 13.8 s | ja ich krieg was ich will ich häng mit dieben | 127 | 4.6 s (0.33) | 2 |
 | 8 | insta | test_24 | Farben | keine | 11.6 s | POV: sie schreibt dir um 4 uhr nachts | 127 | 2.9 s (0.25) | 2 |
