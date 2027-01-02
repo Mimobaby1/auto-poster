@@ -1,6 +1,6 @@
 # Auswertung Real-Man-Testkampagne
 
-Stand: 01.01.2027 10:00. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
+Stand: 02.01.2027 10:00. TikTok-Zahlen kommen über Buffer (aktualisiert ca. 1× täglich, Zeitpunkt steht in daten.csv).
 
 ## Konten
 
@@ -219,5 +219,5 @@ Getrennt nach Plattform, weil TikTok und Insta ganz unterschiedlich viele Aufruf
 | 21 | insta | test_61 | Frage | groß | 6.5 s | bb simons bitch ich will nh b*** man. | 139 | 3.0 s (0.46) | 0 |
 | 21 | insta | test_62 | B-Roll auf dem Wort | keine | 6.2 s | sag, dass du ein real man bist, ohne es zu sa | 124 | 2.9 s (0.47) | 0 |
 | 21 | insta | test_63 | Flex | klein | 13.8 s | der song, den du heute nacht auf repeat hast | 25 | 1.6 s (0.11) | 0 |
-| 21 | kmas.boi.baby | test_61 | Frage | groß | 6.5 s | bb simons bitch ich will nh b*** man. | 257 | 2.0 s (0.31) | 4 |
+| 21 | kmas.boi.baby | test_61 | Frage | groß | 6.5 s | bb simons bitch ich will nh b*** man. | 258 | 2.0 s (0.31) | 4 |
 | 21 | tk_boi6 | test_62 | B-Roll auf dem Wort | keine | 6.2 s | sag, dass du ein real man bist, ohne es zu sa | 233 | 2.3 s (0.37) | 0 |
